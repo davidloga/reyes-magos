@@ -308,6 +308,69 @@ body.dentro .ticker{font-size:13px;min-height:0;padding:6px 10px;margin:6px 0}
 .leer{margin-top:8px;font-weight:800;color:var(--cereza);font-size:16px}
 details.veredicto summary{cursor:pointer;list-style:none}
 details.veredicto[open] summary{margin-bottom:6px}
+/* ===== Menos scroll ===== */
+.estrella,.camellos{display:none}
+header{padding:4px 0 0}
+h1{margin:6px 0 10px!important}
+body.dentro:not(.en-inicio) .ticker{display:none}
+.quien h2{margin:10px 0 4px}
+.grid-p{grid-template-columns:repeat(3,1fr);gap:10px}
+.persona{padding:8px 4px}
+.persona .av.grande img{height:84px}
+.persona .nm{font-size:16px;margin-top:2px}
+.persona .ap{display:none}
+.persona .ok,.persona .no{font-size:10px;padding:1px 6px;margin-top:4px}
+.saludo{margin:0 0 4px}
+.saludo .av.grande img{height:112px}
+.saludo h2{font-size:26px!important;margin:2px 0}
+.saludo p{font-size:16px;margin:2px 0}
+.lema{font-size:14px;padding:7px 10px;margin:8px 4px}
+.menu{gap:10px;margin:10px 0}
+.opcion{padding:12px 14px;gap:12px}
+.opcion .ic{font-size:34px}
+.opcion b{font-size:24px!important}
+.opcion small{font-size:14px}
+.volver{font-size:19px!important;padding:9px!important;min-height:0;margin:0 0 10px!important}
+.seccion h2{font-size:24px!important;margin:4px 0 2px}
+.perg{padding:18px 14px 22px}
+.paso{padding:2px 10px 10px;margin:10px 0}
+.perg label{font-size:19px;margin-top:10px}
+.perg .ayuda{font-size:14px;margin:0 0 6px}
+.opc-bondad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opc-bondad button{font-size:15px;padding:9px 8px;text-align:center;border-radius:12px}
+.bondad-txt{font-size:18px;margin-top:4px}
+.deseo{padding:8px;margin-bottom:8px}
+.deseo-cab{margin-bottom:4px}
+.deseo input{margin-bottom:6px}
+.perg input[type=text]{padding:8px 10px;font-size:18px}
+.deseo input.donde{font-size:15px!important}
+.foto-btn{width:auto;padding:5px 12px;font-size:14px}
+.foto-prev img{width:72px;height:72px}
+.caras{grid-template-columns:repeat(6,1fr);gap:5px}
+.caras button{padding:4px 2px;font-size:11px;border-radius:10px}
+.caras button .av{font-size:30px}
+.caras button.sel:after{content:"⚫";font-size:11px}
+.carbon{padding:6px;margin-top:6px}
+.perg textarea{min-height:64px}
+.btn-grande{padding:13px;margin-top:14px}
+.carta li{font-size:19px}
+.carta{padding:10px 12px}
+.carta .cab .av{font-size:28px}
+.ranking{padding:10px 12px;margin-bottom:10px}
+.salon-det summary{list-style:none;cursor:pointer}
+.salon-det summary h3{margin:0}
+.salon-det summary small{font-family:'Nunito',sans-serif;font-size:13px;color:var(--choco);opacity:.7}
+.salon-det[open] summary{margin-bottom:8px}
+.nav-premio{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+.nav-premio span{font-weight:800}
+.nav-premio .btn-mini{min-width:56px;font-size:18px}
+.nav-premio .btn-mini[disabled]{opacity:.35}
+.puntos{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.puntos button{width:14px;height:14px;border-radius:50%;border:2px solid var(--choco);background:#fff;padding:0;cursor:pointer}
+.puntos button.hecho{background:var(--fruta)}
+.puntos button.act{transform:scale(1.4);box-shadow:0 0 0 2px #ffd23f}
+.votos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.votos button{justify-content:flex-start;font-size:17px;padding:8px 10px}
 /* ===== Toque macarra ===== */
 h1,.quien h2,.seccion h2,.saludo h2,.opcion b,.perg h3,.ranking h3,.premio h4{font-family:'Luckiest Guy','Nunito',sans-serif;letter-spacing:.5px;font-weight:400}
 h1{font-size:clamp(34px,10vw,54px);line-height:1;color:#ffd23f;-webkit-text-stroke:2px var(--choco);text-shadow:4px 4px 0 var(--cereza),7px 7px 0 var(--choco);transform:rotate(-3deg);margin:10px 0 14px}
@@ -315,7 +378,7 @@ h1{font-size:clamp(34px,10vw,54px);line-height:1;color:#ffd23f;-webkit-text-stro
 .quien h2,.seccion h2,.saludo h2{font-size:30px;color:var(--cereza);-webkit-text-stroke:1px var(--choco);text-shadow:3px 3px 0 #ffd23f}
 .saludo h2{transform:rotate(-2deg)}
 .persona,.opcion,.premio,.ranking,.cuenta,.ticker,.volver,.carta{border:3px solid var(--choco)!important;box-shadow:5px 5px 0 var(--choco)!important}
-.persona:nth-child(odd){transform:rotate(-1.5deg)} .persona:nth-child(even){transform:rotate(1.5deg)}
+.persona:nth-child(odd){transform:rotate(-1.2deg)} .persona:nth-child(even){transform:rotate(1.2deg)}
 .persona:active,.opcion:active{transform:translate(3px,3px)!important;box-shadow:2px 2px 0 var(--choco)!important}
 .opcion:nth-child(1){transform:rotate(-1deg)} .opcion:nth-child(3){transform:rotate(1deg)}
 .opcion b{font-size:28px;color:var(--cereza)}
@@ -456,7 +519,6 @@ a.dnd{color:#0b62c4;text-decoration:underline;word-break:break-all}
       <div id="avisoGala"></div>
       <div id="gala" class="oculto"></div>
       <div id="votacion">
-        <p style="text-align:center;opacity:.8;margin-top:-4px">Vota en cada categoría. Los resultados se ven cuando votas. El voto es secreto… más o menos.</p>
         <div id="salon"></div>
         <div id="premios"></div>
       </div>
@@ -687,6 +749,7 @@ function entrar(saludo=true){
 
 /* =================== Navegación =================== */
 function ir(v){
+  document.body.classList.toggle('en-inicio', v==='inicio');
   $('#vInicio').classList.toggle('oculto',v!=='inicio');
   $('#tabMia').classList.toggle('oculto',v!=='mia');
   $('#tabBuzon').classList.toggle('oculto',v!=='buzon');
@@ -792,7 +855,7 @@ function cargarFormulario(){
   $('#tituloForm').textContent = p.bebe ? 'Hola, sus Majestades (escribe Noah, con ayuda):' : 'Hola, sus Majestades:';
   pintarBondad(c.bondad ?? (p.bebe?100:75));
   $('#fConfesion').value = c.confesion||'';
-  $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{},{}]).forEach(d=>filaDeseo(d));
+  $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{}]).forEach(d=>filaDeseo(d));
   pintarCarasCarbon(c.carbon||[]);
   $('#firma').textContent = `Con cariño (y mucho morro), ${p.nombre} ${p.av}`;
   $('#soyNombre').textContent = p.nombre;
@@ -924,7 +987,7 @@ function pintarPremios(){
   const gala=esGala();
   $('#gala').classList.toggle('oculto',!gala);
   $('#votacion').classList.toggle('oculto',gala);
-  $('#avisoGala').innerHTML = gala ? '' : `<div class="lema">🎬 La gala de entrega se abrirá cuando ${P[ORGANIZA].nombre} dé la señal, con la familia reunida. Hasta entonces, ¡a votar!</div>`
+  $('#avisoGala').innerHTML = gala ? '' : `<div class="lema">🎬 La gala la abre ${P[ORGANIZA].nombre} con la familia reunida. Hasta entonces, ¡a votar! Los resultados se ven al votar.</div>`
     + (YO===ORGANIZA ? `<button class="btn btn-oro btn-grande" id="abrirGala" style="margin-bottom:18px">🎬 Abrir la gala (cierra las votaciones)</button>` : '');
   const ag=$('#abrirGala'); if(ag) ag.onclick=()=>{ if(confirm('¿Abrimos la gala? Se cierran las votaciones para todos.')) ponerGala(true) };
   if(gala){ if(!$('#gala').innerHTML) pintarGala(); return }
@@ -932,9 +995,14 @@ function pintarPremios(){
   const votantes=Object.keys(VOTOS).filter(k=>P[k]&&Object.keys(VOTOS[k]||{}).some(x=>!x.startsWith('_'))).length;
   // Salón de la fama (líderes provisionales)
   const lideres=PREMIOS.map(c=>({c,l:lider(c.id)})).filter(x=>x.l&&!x.l.empate);
-  $('#salon').innerHTML = `<div class="ranking"><h3>🏅 Salón de la Fama (provisional) · han votado ${votantes} de ${FAMILIA.length-1}</h3>
-    ${lideres.length?`<div class="salon">${lideres.map(x=>`<div>${AV(x.l.id,'grande')}<b>${P[x.l.id].nombre}</b><br>${x.c.titulo}</div>`).join('')}</div>`:'<div style="opacity:.75">Aún no hay ganadores. Votad, cobardes. 🗳️</div>'}</div>`;
-  $('#premios').innerHTML = PREMIOS.map(c=>{
+  $('#salon').innerHTML = `<details class="ranking salon-det"><summary><h3>🏅 Salón de la Fama · han votado ${votantes} de ${FAMILIA.length-1} <small>(toca para ver)</small></h3></summary>
+    ${lideres.length?`<div class="salon">${lideres.map(x=>`<div>${AV(x.l.id,'grande')}<b>${P[x.l.id].nombre}</b><br>${x.c.titulo}</div>`).join('')}</div>`:'<div style="opacity:.75">Aún no hay ganadores. Votad, cobardes. 🗳️</div>'}</details>`;
+  premioIdx=Math.max(0,Math.min(PREMIOS.length-1,premioIdx));
+  const puntos=`<div class="puntos">${PREMIOS.map((c,i)=>`<button data-ir-premio="${i}" class="${i===premioIdx?'act':''} ${mios[c.id]?'hecho':''}" aria-label="Categoría ${i+1}"></button>`).join('')}</div>`;
+  const nav=`<div class="nav-premio"><button class="btn btn-mini" data-paso="-1" ${premioIdx===0?'disabled':''}>◀</button>
+    <span>${premioIdx+1} de ${PREMIOS.length}${mios[PREMIOS[premioIdx].id]?' · ✅ votado':''}</span>
+    <button class="btn btn-mini" data-paso="1" ${premioIdx===PREMIOS.length-1?'disabled':''}>▶</button></div>`;
+  $('#premios').innerHTML = nav + puntos + [PREMIOS[premioIdx]].map(c=>{
     const mi=mios[c.id], {n,total}=recuento(c.id), max=Math.max(1,...Object.values(n));
     const res = mi ? `<div class="res">${FAMILIA.filter(p=>n[p.id]).sort((a,b)=>n[b.id]-n[a.id]).map((p,i)=>
       `<div class="rk"><span>${i===0?'👑':''}${AV(p.id,'mini')} ${p.nombre}</span><span class="barra-c"><i style="width:${n[p.id]/max*100}%"></i></span><b>${n[p.id]}</b></div>`).join('')}
@@ -944,11 +1012,17 @@ function pintarPremios(){
       <div class="votos">${FAMILIA.map(p=>`<button data-cat="${c.id}" data-id="${p.id}" class="${mi===p.id?'mio':''}">${AV(p.id,'mini')}${p.nombre}</button>`).join('')}</div>${res}</div>`;
   }).join('');
 }
+let premioIdx=0;
 $('#premios').addEventListener('click',async e=>{
+  const nv=e.target.closest('[data-paso],[data-ir-premio]');
+  if(nv){ premioIdx = nv.dataset.paso ? premioIdx+(+nv.dataset.paso) : +nv.dataset.irPremio; pintarPremios(); return }
   const b=e.target.closest('button[data-cat]'); if(!b||!YO) return;
   if(esGala()){toast('🔒 Las votaciones ya están cerradas. ¡Toca ver la gala!'); return}
   const cat=b.dataset.cat, id=b.dataset.id;
+  const yaVotada=!!(VOTOS[YO]||{})[cat];
   try{ await Store.save('votos',YO,{[cat]:id}); }catch(err){ toast('⚠️ No se pudo votar'); return }
+  if(!yaVotada){ const sig=PREMIOS.findIndex((c,i)=>i>premioIdx && !(VOTOS[YO]||{})[c.id]);
+    if(sig>=0) setTimeout(()=>{premioIdx=sig; pintarPremios()},1400); }
   if(id===YO) toast(pick(['🙃 ¿Votarte a ti mismo/a? Los Reyes lo apuntan…','😂 Autovoto detectado. Respeto la sinceridad.']));
   else if(P[id].bebe) toast(pick(['👶 ¿En serio, votar a un bebé? Noah te está mirando mal.','👶 Noah no puede defenderse. Qué valiente eres.']));
   else toast(pick([`🗳️ Voto registrado. ${P[id].nombre} no sabrá que has sido tú (sí lo sabrá).`,`🗳️ Hecho. ${P[id].nombre} ya está preparando la venganza.`,'🗳️ Voto secreto registrado. Más o menos secreto.']));
