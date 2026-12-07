@@ -278,11 +278,11 @@ header{padding:6px 0 0}
 .camellos{height:28px;margin:2px 0}
 body:not(.dentro) .ticker{display:none}
 body.dentro .estrella,body.dentro .camellos,body.dentro .sub{display:none}
-body.dentro header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
-body.dentro h1{font-size:19px;white-space:nowrap;margin:0;transform:rotate(-2deg);text-shadow:2px 2px 0 var(--cereza),4px 4px 0 var(--choco);-webkit-text-stroke:1px var(--choco)}
+body.dentro header{display:flex;flex-wrap:nowrap;min-width:0;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+body.dentro h1{font-size:clamp(14px,5vw,19px);white-space:nowrap;margin:0;transform:rotate(-2deg);text-shadow:2px 2px 0 var(--cereza),4px 4px 0 var(--choco);-webkit-text-stroke:1px var(--choco)}
 body.dentro h1 br{display:none}
 body.dentro .cuenta .largo{display:none}
-body.dentro .cuenta{margin:0;padding:4px 10px;font-size:14px;white-space:nowrap}
+body.dentro .cuenta{flex:0 0 auto;margin:0;padding:4px 10px;font-size:14px;white-space:nowrap}
 body.dentro .ticker{font-size:13px;min-height:0;padding:6px 10px;margin:6px 0}
 /* ===== Gala ===== */
 .gala-caja{background:var(--azucar);border:3px solid var(--choco);box-shadow:5px 5px 0 var(--choco);border-radius:20px;padding:18px;text-align:center;color:var(--choco)}
@@ -982,6 +982,7 @@ function textoWhatsApp(id,c){
 }
 async function enviarPulla(texto){
   texto=(texto||'').trim().slice(0,200); if(!texto||!abierta) return;
+  const inp=$('#nuevaPulla'); if(inp){inp.value=''; inp.blur()}
   try{ await Store.push('cartas',abierta,'pullas',{de:YO,texto,t:Date.now()}); toast('💬 Pulla enviada. Ya no hay vuelta atrás.'); }
   catch(e){ toast('⚠️ No se pudo enviar la pulla'); }
 }
@@ -1034,7 +1035,8 @@ async function arrancar(){
     CARTAS=d||{};
     pintarPersonas();
     if(!$('#tabBuzon').classList.contains('oculto')) pintarBuzon();
-    if(abierta && $('#modal').classList.contains('on') && CARTAS[abierta]) abrirCarta(abierta);
+    const escribiendo=document.activeElement && document.activeElement.id==='nuevaPulla' || ($('#nuevaPulla')?.value||'').trim();
+    if(abierta && $('#modal').classList.contains('on') && CARTAS[abierta] && !escribiendo) abrirCarta(abierta);
     if(primera){primera=false; if(YO && P[YO]) entrar();}
   });
 }

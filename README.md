@@ -1,21 +1,24 @@
 # 👑 Carta a los Reyes Magos · Familia
 
-App de una sola página para que cada miembro de la familia escriba su carta a los Reyes y todos podáis leer las cartas de los demás, con pullas, chivatazos de carbón y veredicto real.
+App para que cada miembro de la familia escriba su carta a los Reyes, todos podáis leer las de los demás y votéis los Premios Camello de Oro.
 
-## 1. Subirla a GitHub Pages (5 min)
+**Web:** https://davidloga.github.io/reyes-magos/
 
-1. En github.com: **New repository** → nombre `reyes-magos` → Public → Create.
-2. **Add file → Upload files** → arrastra `index.html` (y este README) → Commit.
-3. **Settings → Pages** → Source: *Deploy from a branch* → Branch `main` / `(root)` → Save.
-4. En 1-2 minutos estará en `https://TU-USUARIO.github.io/reyes-magos/`
+## Cómo se usa
 
-Sin Firebase ya funciona, pero en **modo prueba**: cada móvil solo ve sus propias cartas.
+1. Cada uno toca su foto y pasa el **control de seguridad del Palacio Real** (cualquier respuesta vale).
+2. En el inicio hay tres botones:
+   - **✍️ Mi carta**: 4 pasos. Cómo me he portado, lista de deseos (qué y dónde se compra: tienda o enlace), chivatazos de carbón y confesiones. Se puede ver cómo queda, mandar al WhatsApp, imprimir o borrar.
+   - **📮 Cartas de todos**: las cartas de la familia, el ranking de carbón y las pullas.
+   - **🏆 Votaciones**: 9 categorías. Los resultados se ven al votar.
+3. **La gala**: cuando estéis juntos, David entra con su perfil, va a Votaciones y pulsa **🎬 Abrir la gala**. Se cierran las votaciones para todos y se van abriendo los sobres uno a uno. Al final se puede mandar el palmarés al grupo. Si se abre sin querer, David puede reabrir las votaciones desde el palmarés.
+   - Para ensayar la gala sin cerrar nada: `https://davidloga.github.io/reyes-magos/?gala=1`
 
-## 2. Crear la base de datos gratis en Firebase (5 min)
+Detalles: el carbón pedido para Noah rebota a quien lo pide 👶. Cualquiera con el enlace puede entrar con cualquier perfil, así que no lo publiques fuera de la familia.
 
-1. Entra en https://console.firebase.google.com → **Crear proyecto** (p. ej. `reyes-familia`). Puedes desactivar Google Analytics.
-2. Menú **Compilación → Firestore Database → Crear base de datos** → ubicación `eur3 (Europe)` → *Iniciar en modo de producción*.
-3. Pestaña **Reglas** → pega esto y pulsa **Publicar**:
+## Datos (Firebase)
+
+Las cartas y los votos se guardan en Firestore, en el proyecto `reyes-familia-17770` (colecciones `cartas` y `votos`). Reglas publicadas:
 
 ```
 rules_version = '2';
@@ -31,43 +34,16 @@ service cloud.firestore {
 }
 ```
 
-   (Se puede escribir hasta el 31 de enero de 2027 y solo en las cartas y votos de la familia.)
+Desde el 31 de enero de 2027 ya no se puede escribir (se sigue pudiendo leer). Para el año que viene, cambia esa fecha en la pestaña **Reglas** de Firestore y borra las colecciones para empezar de cero.
 
-4. **⚙️ Configuración del proyecto → Tus apps → icono `</>` (Web)** → pon un nombre → Registrar. Te mostrará un bloque `const firebaseConfig = { ... }`.
-5. En `index.html`, busca `const FIREBASE_CONFIG = null;` y cámbialo por tu configuración:
+## Fotos
 
-```js
-const FIREBASE_CONFIG = {
-  apiKey: "...",
-  authDomain: "...",
-  projectId: "...",
-  storageBucket: "...",
-  messagingSenderId: "...",
-  appId: "..."
-};
-```
-
-6. Sube de nuevo `index.html` a GitHub. ¡Listo! Pasa el enlace al grupo de la familia.
-
-> La `apiKey` de Firebase no es secreta: está pensada para ir en la página. Lo que protege los datos son las reglas del paso 3.
-
-## Fotos de cada uno
-
-Crea una carpeta `fotos/` en el repositorio con `jesus.jpg`, `pili.jpg`, `david.jpg`, `sara.jpg`, `manolo.jpg`, `mari.jpg` y `noah.jpg` (cuadradas, unos 300×300 px). Si falta alguna, se muestra su emoji.
-
-## Cosas que trae
-
-- Selector "¿Quién eres?" + **control de seguridad del Palacio Real** con una pregunta absurda (se recuerda en cada móvil).
-- **Premios Camello de Oro**: 9 categorías votadas por todos (carbón, porra del haba del roscón, último en levantarse, carta más cara, Pinocho Real…). Los resultados se ven cuando votas, con Salón de la Fama.
-- **Excusómetro**: genera excusas para la sección de confesiones.
-- Noticias de última hora "desde Oriente" con nombres de la familia.
-- Carta con: Rey destinatario, medidor de bondad, confesiones, lista de deseos con "nivel de antojo", carbón para otros con motivo y P.D.
-- Buzón con todas las cartas, sello de los Reyes (Aprobado / En revisión / Ni de broma) y bondad "según los Reyes" (la declarada menos chulería, chivatazos y listas demasiado largas; confesar da bonus).
-- Ranking oficial de carbón. El carbón pedido para Noah rebota al que lo pide 👶.
-- Pullas en cada carta (rápidas o escritas).
-- Botón para imprimir la carta y dejarla en los zapatos.
-- Cuenta atrás hasta el 6 de enero, nieve y confeti.
+En `fotos/` hay dos imágenes por persona: `<id>.webp` (pegatina entera) y `<id>-cara.webp` (cara en redondo). Si falta alguna, se muestra un emoji.
 
 ## Personalizar
 
-En `index.html`, el bloque `FAMILIA` tiene nombre, emoji y apodo de cada uno. Si cambias los `id`, actualiza también la lista de las reglas de Firestore.
+En `index.html`:
+- `FAMILIA`: nombres, emojis e ids.
+- `PREMIOS`: categorías de las votaciones.
+- `PREGUNTAS`: preguntas del control de seguridad.
+- `ORGANIZA`: quién puede abrir la gala (ahora `david`).
