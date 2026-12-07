@@ -180,6 +180,53 @@ h1{font-family:'Cinzel Decorative',Georgia,serif;color:var(--oro);margin:6px 0 2
 .salon .av{font-size:30px;display:block}
 .excusa{background:#6b3f0f;color:#fff;margin-top:6px}
 footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
+/* ===== Interfaz grande y sencilla ===== */
+body{font-size:18px}
+.btn{min-height:50px;font-size:18px}
+.btn-mini{min-height:44px;font-size:16px}
+.btn-sec{background:#6b3f0f;color:#fff;margin-top:8px}
+.btn-grande{display:block;width:100%;font-size:23px;padding:18px;margin-top:22px}
+.btn-link{font-size:17px}
+.volver{background:rgba(255,255,255,.14);color:#fff;margin:4px 0 14px;font-size:19px}
+.seccion h2{margin-top:4px}
+.saludo{text-align:center;margin:6px 0 10px}
+.saludo .av.grande img{height:150px}
+.saludo h2{font-family:'Cinzel Decorative',Georgia,serif;color:var(--oro);margin:6px 0 2px;font-size:28px}
+.saludo p{margin:4px 0;font-size:19px}
+.menu{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+.opcion{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:linear-gradient(160deg,var(--noche2),#0f1a4d);border:3px solid rgba(242,193,78,.55);border-radius:22px;padding:18px 18px;color:#fff;font:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.opcion:active{transform:scale(.98)}
+.opcion .ic{font-size:44px}
+.opcion b{display:block;font-size:24px}
+.opcion small{display:block;font-size:16px;opacity:.8;margin-top:2px}
+.paso{background:rgba(255,255,255,.28);border-radius:14px;padding:4px 14px 16px;margin:16px 0}
+.perg label{font-size:21px;margin-top:14px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#6b3f0f;color:#fff;font-size:19px;margin-right:6px}
+.perg .ayuda{font-size:16px;opacity:.8;margin:0 0 10px}
+.perg input[type=text],.perg textarea{font-family:'Nunito',sans-serif;font-size:20px;background:#fffdf6;border:2px solid #c9a26a;border-radius:12px;padding:12px}
+.perg textarea{min-height:100px}
+.fila .x{font-size:28px;padding:0 6px}
+.opc-bondad{display:flex;flex-direction:column;gap:10px}
+.opc-bondad button{background:#fffdf6;border:3px solid #d8c08e;border-radius:14px;padding:14px;font:inherit;font-size:20px;text-align:left;color:var(--tinta);cursor:pointer}
+.opc-bondad button.sel{border-color:var(--oro2);background:#ffe9a8;font-weight:800}
+.caras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.caras button{background:#fffdf6;border:3px solid #d8c08e;border-radius:14px;padding:8px 4px;font:inherit;font-size:16px;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.caras button .av{font-size:44px}
+.caras button.sel{border-color:#222;background:#3a3a3a;color:#fff}
+.caras button.sel:after{content:"⚫ carbón";font-size:13px;font-weight:800}
+.carbon{background:rgba(0,0,0,.06);border-radius:12px;padding:8px;margin-top:10px;flex-wrap:wrap}
+.carbon .quien{flex:0 0 100%;font-weight:800}
+.carta li{font-size:23px}
+.cartas{grid-template-columns:1fr}
+.carta .cab b{font-size:21px}
+.medidor{font-size:15px}
+.votos button{font-size:16px;padding:8px 12px}
+.votos button .av.mini{font-size:26px}
+.premio h4{font-size:20px}
+.premio .desc{font-size:15px}
+.mano{font-size:25px}
+.cerrar{font-size:34px}
+#toast{font-size:19px;padding:16px 20px}
 
 @media print{
   body{background:#fff} #nieve,header,.barra,.wrap>*:not(#modal),#toast,.cerrar,.no-print,footer{display:none!important}
@@ -224,52 +271,58 @@ footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
 
   <!-- App -->
   <section id="pApp" class="oculto">
-    <div class="barra">
-      <div class="yo"><span class="av" id="yoAv"></span><span id="yoNm"></span><button class="btn btn-link" id="btnCambiar">(no soy yo)</button></div>
-      <div class="tabs">
-        <button class="tab on" data-tab="mia">✍️ Mi carta</button>
-        <button class="tab" data-tab="buzon">📮 Buzón</button>
-        <button class="tab" data-tab="premios">🏆 Premios</button>
+    <!-- Inicio -->
+    <div id="vInicio">
+      <div class="saludo">
+        <span class="av grande" id="yoAv"></span>
+        <h2>¡Hola, <span id="yoNm"></span>!</h2>
+        <p id="estadoCarta"></p>
       </div>
+      <div class="menu">
+        <button class="opcion" data-ir="mia"><span class="ic">✍️</span><span><b>Mi carta</b><small>Escribe lo que les pides a los Reyes</small></span></button>
+        <button class="opcion" data-ir="buzon"><span class="ic">📮</span><span><b>Cartas de todos</b><small>Lee las cartas de la familia y deja pullas</small></span></button>
+        <button class="opcion" data-ir="premios"><span class="ic">🏆</span><span><b>Votaciones</b><small>Los Premios Camello de Oro</small></span></button>
+      </div>
+      <p style="text-align:center"><button class="btn btn-link" id="btnCambiar">No soy yo, cambiar de persona</button></p>
     </div>
 
     <!-- Mi carta -->
-    <div id="tabMia">
+    <div id="tabMia" class="oculto">
+      <button class="btn volver">⬅ Volver al inicio</button>
       <div class="perg" id="formCarta">
         <h3 id="tituloForm">Queridos Reyes Magos:</h3>
 
-        <label>¿A qué Rey va dirigida? <span class="ayuda">(cada uno tiene su enchufe)</span></label>
-        <select id="fRey">
-          <option>A los tres, por si acaso</option>
-          <option>A Melchor</option>
-          <option>A Gaspar</option>
-          <option>A Baltasar (el que de verdad trae las cosas)</option>
-          <option>Al paje, que es más fácil de convencer</option>
-        </select>
+        <div class="paso">
+          <label><span class="num">1</span> ¿Cómo te has portado este año?</label>
+          <div class="opc-bondad" id="opcBondad"></div>
+          <input type="hidden" id="fBondad" value="75">
+          <div class="bondad-txt" id="fBondadTxt"></div>
+        </div>
 
-        <label>Este año me he portado… <span class="ayuda">(sé sincero/a, se nota)</span></label>
-        <input type="range" min="0" max="100" value="80" class="slider" id="fBondad">
-        <div class="bondad-txt" id="fBondadTxt"></div>
+        <div class="paso">
+          <label><span class="num">2</span> ¿Qué les pides? 🎁</label>
+          <p class="ayuda">Un regalo en cada casilla. 🎤 Truco: pulsa el micrófono del teclado y dícelo en voz alta.</p>
+          <div id="listaDeseos"></div>
+          <button class="btn btn-sec" id="addDeseo">➕ Añadir otro regalo</button>
+        </div>
 
-        <label>Confesiones y excusas <span class="ayuda">(lo que pasó con el turrón, etc.)</span></label>
-        <textarea id="fConfesion" placeholder="Reconozco que…"></textarea>
-        <button class="btn btn-mini excusa" id="btnExcusa">🎲 Excusómetro: dame una excusa</button>
+        <div class="paso">
+          <label><span class="num">3</span> ¿Quieres chivarte de alguien? ⚫ <span class="ayuda">(si quieres)</span></label>
+          <p class="ayuda">Toca la cara de quien se merece carbón.</p>
+          <div class="caras" id="carasCarbon"></div>
+          <div id="listaCarbon"></div>
+        </div>
 
-        <label>Lo que pido este año 🎁</label>
-        <div id="listaDeseos"></div>
-        <button class="btn btn-mini" style="background:#6b3f0f" id="addDeseo">+ Añadir deseo</button>
-
-        <label>Carbón para… ⚫ <span class="ayuda">(chivatazos a los Reyes, con pruebas)</span></label>
-        <div id="listaCarbon"></div>
-        <button class="btn btn-mini" style="background:#222" id="addCarbon">+ Pedir carbón para alguien</button>
-
-        <label>Algo más que quieras decirles</label>
-        <textarea id="fPosdata" placeholder="P.D.: dejaré turrón y leche para los camellos…"></textarea>
+        <div class="paso">
+          <label><span class="num">4</span> ¿Algo que confesar? <span class="ayuda">(si quieres)</span></label>
+          <textarea id="fConfesion" placeholder="Reconozco que…"></textarea>
+          <button class="btn btn-sec excusa" id="btnExcusa">🎲 Invéntame una excusa</button>
+        </div>
 
         <p class="firma mano" id="firma"></p>
 
+        <button class="btn btn-oro btn-grande" id="btnGuardar">📮 Enviar carta a los Reyes</button>
         <div class="acciones">
-          <button class="btn btn-oro" id="btnGuardar">📮 Echar al buzón</button>
           <button class="btn btn-mini" id="btnVerMia" style="background:#6b3f0f">👁️ Ver cómo queda</button>
           <button class="btn btn-mini btn-rojo" id="btnBorrar">🗑️ Borrar mi carta</button>
         </div>
@@ -278,6 +331,7 @@ footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
 
     <!-- Premios -->
     <div id="tabPremios" class="oculto seccion">
+      <button class="btn volver">⬅ Volver al inicio</button>
       <h2>🐪 Premios Camello de Oro 2026</h2>
       <p style="text-align:center;opacity:.8;margin-top:-8px">Vota en cada categoría. Los resultados se ven cuando votas. El voto es secreto… más o menos.</p>
       <div id="salon"></div>
@@ -286,6 +340,9 @@ footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
 
     <!-- Buzón -->
     <div id="tabBuzon" class="oculto seccion">
+      <button class="btn volver">⬅ Volver al inicio</button>
+      <h2>📮 Cartas de todos</h2>
+      <p style="text-align:center;opacity:.8;margin-top:-8px">Toca una carta para leerla entera.</p>
       <div class="ranking" id="ranking"></div>
       <div class="cartas" id="cartas"></div>
     </div>
@@ -327,7 +384,7 @@ const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick = a=>a[Math.floor(Math.random()*a.length)];
 function hash(str){let h=2166136261;for(const c of str){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return Math.abs(h)}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3600)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4500)}
 const ls = {
   get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -473,72 +530,90 @@ function control(id){
   });
   $('#ctrlNo').onclick=()=>{$('#pControl').classList.add('oculto'); $('#pQuien').classList.remove('oculto')};
 }
-$('#btnCambiar').onclick=()=>{YO=null; ls.set('reyes_yo',null); $('#pApp').classList.add('oculto'); $('#pQuien').classList.remove('oculto'); pintarPersonas()};
+$('#btnCambiar').onclick=()=>{YO=null; ls.set('reyes_yo',null); $('#pApp').classList.add('oculto'); scrollTo(0,0); $('#pQuien').classList.remove('oculto'); pintarPersonas()};
 
 function entrar(saludo=true){
   const p=P[YO]; if(!p){return}
   $('#pQuien').classList.add('oculto'); $('#pApp').classList.remove('oculto');
-  $('#yoAv').innerHTML=AVin(p.id); $('#yoNm').textContent=p.nombre;
-  cargarFormulario();
+  cargarFormulario(); ir('inicio');
   if(saludo) toast(pick([`¡Hola, ${p.nombre}! Los Reyes te estaban esperando 👑`,`${p.nombre}, tu expediente ya está sobre la mesa de Melchor 📁`,`Bienvenid@, ${p.nombre}. Los camellos te saludan 🐪`]));
 }
 
-/* =================== Pestañas =================== */
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  $('#tabMia').classList.toggle('oculto',t.dataset.tab!=='mia');
-  $('#tabBuzon').classList.toggle('oculto',t.dataset.tab!=='buzon');
-  $('#tabPremios').classList.toggle('oculto',t.dataset.tab!=='premios');
-  if(t.dataset.tab==='buzon') pintarBuzon();
-  if(t.dataset.tab==='premios') pintarPremios();
-});
+/* =================== Navegación =================== */
+function ir(v){
+  $('#vInicio').classList.toggle('oculto',v!=='inicio');
+  $('#tabMia').classList.toggle('oculto',v!=='mia');
+  $('#tabBuzon').classList.toggle('oculto',v!=='buzon');
+  $('#tabPremios').classList.toggle('oculto',v!=='premios');
+  if(v==='buzon') pintarBuzon();
+  if(v==='premios') pintarPremios();
+  if(v==='inicio') pintarInicio();
+  scrollTo({top:document.querySelector('.wrap').offsetTop+ (v==='inicio'?0:200),behavior:'smooth'});
+}
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+document.querySelectorAll('.volver').forEach(b=>b.onclick=()=>ir('inicio'));
+function pintarInicio(){
+  if(!YO||!P[YO]) return;
+  $('#yoAv').innerHTML=AVin(YO,true); $('#yoNm').textContent=P[YO].nombre;
+  $('#estadoCarta').innerHTML = CARTAS[YO]?.deseos?.length ? '✅ Tu carta ya está en el buzón.' : '✍️ Todavía no has escrito tu carta.';
+}
 
 /* =================== Formulario =================== */
 function filaDeseo(d={}){
   const div=document.createElement('div'); div.className='fila deseo';
   div.innerHTML=`<input type="text" maxlength="120" placeholder="Por ejemplo: una freidora de aire" value="${esc(d.texto||'')}">
-    <select class="antojo">
-      ${['Me haría ilusión','Lo necesito de verdad','O me lo traéis o me muero'].map(o=>`<option ${o===d.antojo?'selected':''}>${o}</option>`).join('')}
-    </select>
-    <button class="x" title="Quitar">✕</button>`;
+    <button class="x" title="Quitar" aria-label="Quitar regalo">✕</button>`;
   div.querySelector('.x').onclick=()=>div.remove();
   $('#listaDeseos').appendChild(div);
+  return div;
 }
-function filaCarbon(k={}){
-  const div=document.createElement('div'); div.className='fila carbon';
-  const opts=FAMILIA.filter(p=>p.id!==YO).map(p=>`<option value="${p.id}" ${p.id===k.para?'selected':''}>${p.av} ${p.nombre}</option>`).join('');
-  div.innerHTML=`<select class="para" style="flex:0 0 130px;font-family:Nunito,sans-serif;font-size:15px">${opts}</select>
-    <input type="text" maxlength="120" placeholder="Motivo: se comió mi turrón" value="${esc(k.motivo||'')}">
-    <button class="x" title="Quitar">✕</button>`;
-  div.querySelector('.x').onclick=()=>div.remove();
-  div.querySelector('.para').onchange=e=>{ if(P[e.target.value]?.bebe) toast('👶 ¿Carbón para un bebé? Los Reyes te lo van a devolver a ti…') };
+function filaCarbon(k){
+  const div=document.createElement('div'); div.className='fila carbon'; div.dataset.para=k.para;
+  div.innerHTML=`<span class="quien">⚫ Carbón para ${esc(P[k.para].nombre)}</span>
+    <input type="text" maxlength="120" placeholder="¿Por qué? (si quieres)" value="${esc(k.motivo||'')}">`;
   $('#listaCarbon').appendChild(div);
 }
-$('#addDeseo').onclick=()=>{filaDeseo(); const n=$('#listaDeseos').children.length; if(n===7) toast('📜 Ojo, que la lista ya es larga. Los camellos tienen un límite de carga.')};
-$('#addCarbon').onclick=()=>filaCarbon();
-$('#fBondad').oninput=e=>$('#fBondadTxt').textContent=`${e.target.value}% · ${textoBondad(+e.target.value)}`;
+function pintarCarasCarbon(lista){
+  const sel=new Set(lista.map(k=>k.para));
+  $('#carasCarbon').innerHTML=FAMILIA.filter(p=>p.id!==YO).map(p=>`<button data-id="${p.id}" class="${sel.has(p.id)?'sel':''}">${AV(p.id)}<span>${p.nombre}</span></button>`).join('');
+  $('#listaCarbon').innerHTML=''; lista.filter(k=>P[k.para]).forEach(filaCarbon);
+}
+$('#carasCarbon').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return; const id=b.dataset.id;
+  const fila=$('#listaCarbon').querySelector(`[data-para="${id}"]`);
+  if(fila){fila.remove(); b.classList.remove('sel'); return}
+  b.classList.add('sel'); filaCarbon({para:id});
+  if(P[id].bebe) toast('👶 ¿Carbón para un bebé? Los Reyes te lo van a devolver a ti…');
+});
+const OPC_BONDAD=[[95,'😇 Como un santo'],[75,'🙂 Bastante bien'],[50,'😬 Regular, la verdad'],[15,'😈 Fatal, lo reconozco']];
+function pintarBondad(v){
+  const opc = P[YO]?.bebe ? [[100,'👶 Soy un bebé: un angelito'],...OPC_BONDAD] : OPC_BONDAD;
+  $('#opcBondad').innerHTML=opc.map(([n,t])=>`<button data-v="${n}" class="${n==v?'sel':''}">${t}</button>`).join('');
+  $('#fBondad').value=v;
+  $('#fBondadTxt').textContent=textoBondad(+v);
+}
+$('#opcBondad').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) pintarBondad(+b.dataset.v)});
+$('#addDeseo').onclick=()=>{filaDeseo().querySelector('input').focus(); const n=$('#listaDeseos').children.length; if(n===7) toast('📜 Ojo, que la lista ya es larga. Los camellos tienen un límite de carga.')};
 
 function cargarFormulario(){
   const p=P[YO], c=CARTAS[YO]||{};
   $('#tituloForm').textContent = p.bebe ? 'Queridos Reyes Magos (escribe Noah, con ayuda):' : 'Queridos Reyes Magos:';
-  $('#fRey').value = c.rey || 'A los tres, por si acaso';
-  $('#fBondad').value = c.bondad ?? (p.bebe?100:80);
-  $('#fBondad').dispatchEvent(new Event('input'));
+  pintarBondad(c.bondad ?? (p.bebe?100:75));
   $('#fConfesion').value = c.confesion||'';
-  $('#fPosdata').value = c.posdata||'';
-  $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{},{},{}]).forEach(filaDeseo);
-  $('#listaCarbon').innerHTML=''; (c.carbon||[]).forEach(filaCarbon);
+  $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{},{}]).forEach(d=>filaDeseo(d));
+  pintarCarasCarbon(c.carbon||[]);
   $('#firma').textContent = `Con cariño (y algo de interés), ${p.nombre} ${p.av}`;
 }
 function leerFormulario(){
+  const prev=CARTAS[YO]||{};
   return {
     nombre:P[YO].nombre,
-    rey:$('#fRey').value,
+    rey:prev.rey||'A los tres, por si acaso',
     bondad:+$('#fBondad').value,
     confesion:$('#fConfesion').value.trim().slice(0,800),
-    posdata:$('#fPosdata').value.trim().slice(0,800),
-    deseos:[...document.querySelectorAll('.deseo')].map(f=>({texto:f.querySelector('input').value.trim(),antojo:f.querySelector('select').value})).filter(d=>d.texto).slice(0,20),
-    carbon:[...document.querySelectorAll('.carbon')].map(f=>({para:f.querySelector('.para').value,motivo:f.querySelector('input').value.trim()})).filter(k=>k.para).slice(0,10),
+    posdata:prev.posdata||'',
+    deseos:[...document.querySelectorAll('.deseo')].map(f=>({texto:f.querySelector('input').value.trim()})).filter(d=>d.texto).slice(0,20),
+    carbon:[...document.querySelectorAll('#listaCarbon .carbon')].map(f=>({para:f.dataset.para,motivo:f.querySelector('input').value.trim()})).slice(0,10),
     actualizada:Date.now()
   };
 }
@@ -546,9 +621,9 @@ $('#btnGuardar').onclick=async()=>{
   const d=leerFormulario();
   if(!d.deseos.length){toast('🤨 ¿Una carta sin deseos? Pide al menos una cosa, hombre.');return}
   const b=$('#btnGuardar'); b.disabled=true; b.textContent='📨 Enviando…';
-  try{ await Store.save('cartas',YO,d); toast(pick(GUARDADO)); lanzarConfeti(); }
+  try{ await Store.save('cartas',YO,d); toast(pick(GUARDADO)); lanzarConfeti(); setTimeout(()=>ir('inicio'),900); }
   catch(e){ console.error(e); toast('⚠️ No se ha podido enviar. Revisa la conexión.'); }
-  b.disabled=false; b.textContent='📮 Echar al buzón';
+  b.disabled=false; b.textContent='📮 Enviar carta a los Reyes';
 };
 $('#btnBorrar').onclick=async()=>{
   if(!CARTAS[YO]){toast('🤷 No tienes ninguna carta en el buzón todavía.');return}
@@ -643,7 +718,7 @@ rotarTicker(); setInterval(rotarTicker,7000);
 
 function repintar(){
   pintarPersonas();
-  if(YO&&P[YO]) $('#yoAv').innerHTML=AVin(YO);
+  pintarInicio();
   if(!$('#tabBuzon').classList.contains('oculto')) pintarBuzon();
   if(!$('#tabPremios').classList.contains('oculto')) pintarPremios();
 }
@@ -692,7 +767,7 @@ function abrirCarta(id,c=CARTAS[id]){
     <p class="mano">Este año me he portado un <b>${c.bondad??'?'}%</b> de bien. ${esc(textoBondad(c.bondad??50))}</p>
     ${c.confesion?`<p class="mano">${esc(c.confesion)}</p>`:''}
     <p class="mano">Por eso os pido:</p>
-    <ul class="mano">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)} <small style="font-family:Nunito;font-size:12px;opacity:.6">(${esc(d.antojo||'')})</small></li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
+    <ul class="mano">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)} ${d.antojo?`<small style="font-family:Nunito;font-size:13px;opacity:.6">(${esc(d.antojo)})</small>`:''}</li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
     ${(c.carbon||[]).length?`<p class="mano">Y por cierto, para estos traed carbón:</p><ul class="mano">${c.carbon.map(k=>`<li>${P[k.para]?AV(k.para,'mini'):''} ${esc(P[k.para]?.nombre||'?')}${k.motivo?` — ${esc(k.motivo)}`:''}${P[k.para]?.bebe?' <small style="font-family:Nunito;font-size:12px;color:#b3261e">(rebotado: carbón para ti 😂)</small>':''}</li>`).join('')}</ul>`:''}
     ${c.posdata?`<p class="mano">P.D.: ${esc(c.posdata)}</p>`:''}
     <p class="mano firma">Firmado: ${esc(p.nombre)} ${AV(p.id,'mini')}</p>
@@ -707,7 +782,7 @@ function abrirCarta(id,c=CARTAS[id]){
       <div style="margin-top:8px">${PULLAS_RAPIDAS.map(t=>`<button class="btn btn-mini pr" style="background:#6b3f0f;margin:3px">${t}</button>`).join('')}</div>
       <div class="fila" style="margin-top:8px"><input type="text" id="nuevaPulla" maxlength="200" placeholder="Escribe una pulla…"><button class="btn btn-mini" style="flex:0 0 auto;background:#6b3f0f" id="btnPulla">Enviar</button></div>`:''}
     </div>
-    <div class="acciones no-print"><button class="btn btn-oro" onclick="window.print()">🖨️ Imprimir para dejar en los zapatos</button></div>`;
+    <div class="acciones no-print"><button class="btn btn-oro" onclick="window.print()">🖨️ Imprimir para los zapatos</button><button class="btn btn-sec" style="margin-top:0" onclick="document.getElementById('cerrarModal').click()">Cerrar</button></div>`;
   $('#modal').classList.add('on');
   document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>enviarPulla(b.textContent));
   const bp=$('#btnPulla'); if(bp) bp.onclick=()=>enviarPulla($('#nuevaPulla').value);
