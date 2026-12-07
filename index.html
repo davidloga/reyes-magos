@@ -271,6 +271,37 @@ h1{color:var(--cereza);text-shadow:0 2px 0 #fff,0 4px 0 rgba(120,50,10,.25)}
 .saludo p{color:var(--choco);font-weight:700}
 footer{color:var(--choco);opacity:.7}
 #toast{background:var(--cereza);color:#fff}
+
+/* ===== Cabecera compacta ===== */
+header{padding:6px 0 0}
+.estrella{font-size:30px}
+.camellos{height:28px;margin:2px 0}
+body:not(.dentro) .ticker{display:none}
+body.dentro .estrella,body.dentro .camellos,body.dentro .sub{display:none}
+body.dentro header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0}
+body.dentro h1{font-size:19px;white-space:nowrap;margin:0;transform:rotate(-2deg);text-shadow:2px 2px 0 var(--cereza),4px 4px 0 var(--choco);-webkit-text-stroke:1px var(--choco)}
+body.dentro h1 br{display:none}
+body.dentro .cuenta .largo{display:none}
+body.dentro .cuenta{margin:0;padding:4px 10px;font-size:14px;white-space:nowrap}
+body.dentro .ticker{font-size:13px;min-height:0;padding:6px 10px;margin:6px 0}
+/* ===== Gala ===== */
+.gala-caja{background:var(--azucar);border:3px solid var(--choco);box-shadow:5px 5px 0 var(--choco);border-radius:20px;padding:18px;text-align:center;color:var(--choco)}
+.gala-caja h3{font-family:'Luckiest Guy','Nunito',sans-serif;font-weight:400;font-size:26px;color:var(--cereza);margin:6px 0}
+.gala-focos{font-size:34px;animation:brilla 1.6s infinite}
+.gala-num{display:inline-block;background:var(--choco);color:#ffd23f;border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.redoble{font-size:48px;animation:tiembla .15s infinite}
+@keyframes tiembla{0%{transform:translateX(-3px)}50%{transform:translateX(3px)}100%{transform:translateX(-3px)}}
+.gala-ganador{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;animation:aparece .6s cubic-bezier(.2,1.6,.4,1)}
+.gala-ganador .av.grande img{height:180px}
+.gala-ganador b{display:block;font-size:26px}
+@keyframes aparece{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
+.gala-titulo{display:inline-block;margin-top:8px;background:#ffd23f;border:3px solid var(--choco);border-radius:12px;padding:8px 14px;font-family:'Luckiest Guy','Nunito',sans-serif;font-size:24px;color:var(--cereza);transform:rotate(-2deg)}
+.gala-nadie{font-size:22px}
+.palmares{display:flex;align-items:center;gap:10px;text-align:left;border-bottom:2px dashed #e2c895;padding:8px 0}
+.palmares span{flex:0 0 auto}
+.leer{margin-top:8px;font-weight:800;color:var(--cereza);font-size:16px}
+details.veredicto summary{cursor:pointer;list-style:none}
+details.veredicto[open] summary{margin-bottom:6px}
 /* ===== Toque macarra ===== */
 h1,.quien h2,.seccion h2,.saludo h2,.opcion b,.perg h3,.ranking h3,.premio h4{font-family:'Luckiest Guy','Nunito',sans-serif;letter-spacing:.5px;font-weight:400}
 h1{font-size:clamp(34px,10vw,54px);line-height:1;color:#ffd23f;-webkit-text-stroke:2px var(--choco);text-shadow:4px 4px 0 var(--cereza),7px 7px 0 var(--choco);transform:rotate(-3deg);margin:10px 0 14px}
@@ -316,7 +347,7 @@ a.dnd{color:#0b62c4;text-decoration:underline;word-break:break-all}
 <div class="wrap">
   <header>
     <div class="estrella">⭐</div>
-    <h1>Carta a los<br>Reyes Magos</h1>
+    <h1>Carta a los <br>Reyes Magos</h1>
     <p class="sub">El buzón más macarra de Oriente · Navidad 2026</p>
     <div class="cuenta" id="cuenta"></div>
     <div class="camellos"><span>🐪👑 🐪👑 🐪👑 &nbsp;&nbsp;🎁🎁</span></div>
@@ -409,9 +440,13 @@ a.dnd{color:#0b62c4;text-decoration:underline;word-break:break-all}
     <div id="tabPremios" class="oculto seccion">
       <button class="btn volver">⬅ VOLVER AL INICIO</button>
       <h2>🐪 Premios Camello de Oro 2026</h2>
-      <p style="text-align:center;opacity:.8;margin-top:-8px">Vota en cada categoría. Los resultados se ven cuando votas. El voto es secreto… más o menos.</p>
-      <div id="salon"></div>
-      <div id="premios"></div>
+      <div id="avisoGala"></div>
+      <div id="gala" class="oculto"></div>
+      <div id="votacion">
+        <p style="text-align:center;opacity:.8;margin-top:-4px">Vota en cada categoría. Los resultados se ven cuando votas. El voto es secreto… más o menos.</p>
+        <div id="salon"></div>
+        <div id="premios"></div>
+      </div>
     </div>
 
     <!-- Buzón -->
@@ -561,7 +596,7 @@ function cuentaAtras(){
   let reyes=new Date(ahora.getFullYear(),0,6);
   if(ahora>new Date(ahora.getFullYear(),0,7)) reyes=new Date(ahora.getFullYear()+1,0,6);
   const dias=Math.ceil((reyes-ahora)/86400000);
-  $('#cuenta').innerHTML = dias>0 ? `👑 Faltan <b>${dias}</b> día${dias>1?'s':''} para los Reyes` : '🎁 ¡Hoy han venido los Reyes!';
+  $('#cuenta').innerHTML = dias>0 ? `👑 <span class="largo">Faltan </span><b>${dias}</b> día${dias>1?'s':''}<span class="largo"> para los Reyes</span>` : '🎁 ¡Hoy han venido los Reyes!';
 }
 
 /* =================== Selector de persona =================== */
@@ -606,10 +641,11 @@ function control(id){
   });
   $('#ctrlNo').onclick=()=>{$('#pControl').classList.add('oculto'); $('#pQuien').classList.remove('oculto')};
 }
-$('#btnCambiar').onclick=()=>{YO=null; ls.set('reyes_yo',null); $('#pApp').classList.add('oculto'); scrollTo(0,0); $('#pQuien').classList.remove('oculto'); pintarPersonas()};
+$('#btnCambiar').onclick=()=>{document.body.classList.remove('dentro'); YO=null; ls.set('reyes_yo',null); $('#pApp').classList.add('oculto'); scrollTo(0,0); $('#pQuien').classList.remove('oculto'); pintarPersonas()};
 
 function entrar(saludo=true){
   const p=P[YO]; if(!p){return}
+  document.body.classList.add('dentro');
   $('#pQuien').classList.add('oculto'); $('#pApp').classList.remove('oculto');
   cargarFormulario(); ir('inicio');
   if(saludo) toast(pick([`¡Hola, ${p.nombre}! Los Reyes te estaban esperando 👑`,`${p.nombre}, tu expediente ya está sobre la mesa de Melchor 📁`,`Bienvenid@, ${p.nombre}. Los camellos te saludan 🐪`]));
@@ -630,6 +666,8 @@ document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir)
 document.querySelectorAll('.volver').forEach(b=>b.onclick=()=>ir('inicio'));
 function pintarInicio(){
   if(!YO||!P[YO]) return;
+  $('[data-ir=premios] small').textContent = esGala() ? '🎬 ¡Ya es la gala! Descubre los ganadores' : 'Vota antes de la gala del 5 de enero a las 21:00';
+  $('[data-ir=premios] b').textContent = esGala() ? 'La Gala' : 'Votaciones';
   $('#yoAv').innerHTML=AVin(YO,true); $('#yoNm').textContent=P[YO].nombre;
   $('#estadoCarta').innerHTML = CARTAS[YO]?.deseos?.length ? '✅ Tu carta ya está en el buzón, máquina.' : '✍️ Aún no has escrito tu carta. ¿A qué esperas?';
 }
@@ -749,7 +787,58 @@ function recuento(cat){
   return {n,total};
 }
 function lider(cat){const {n}=recuento(cat); const e=Object.entries(n).sort((a,b)=>b[1]-a[1]); if(!e.length) return null; if(e[1]&&e[1][1]===e[0][1]) return {empate:true,ids:e.filter(x=>x[1]===e[0][1]).map(x=>x[0])}; return {id:e[0][0],votos:e[0][1]}}
+/* ----- Gala del 5 de enero ----- */
+const GALA = new Date(2027,0,5,21,0,0); // 5 de enero de 2027, 21:00
+function esGala(){ try{ if(new URLSearchParams(location.search).has('gala')) return true }catch(e){} return Date.now()>=GALA.getTime() }
+function falta(){const ms=GALA-Date.now(), d=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5); return d>0?`${d} día${d>1?'s':''} y ${hh} h`:`${hh} h y ${Math.floor(ms%36e5/6e4)} min`}
+let galaPaso=0;
+function ganadores(cat){const {n}=recuento(cat); const e=Object.entries(n).sort((a,b)=>b[1]-a[1]); if(!e.length) return {ids:[],votos:0}; return {ids:e.filter(x=>x[1]===e[0][1]).map(x=>x[0]),votos:e[0][1]}}
+function pintarGala(){
+  const g=$('#gala');
+  if(galaPaso===0){
+    g.innerHTML=`<div class="gala-caja"><div class="gala-focos">🎬✨🎤✨🎬</div>
+      <h3>¡Bienvenidos a la gala de los Camello de Oro!</h3>
+      <p>Las votaciones están cerradas. Reuníos todos alrededor del móvil (o de la tele) y que vaya abriendo los sobres el más dramático de la familia.</p>
+      <button class="btn btn-oro btn-grande" id="galaSig">🎬 ¡Que empiece la gala!</button></div>`;
+  } else if(galaPaso<=PREMIOS.length){
+    const c=PREMIOS[galaPaso-1];
+    g.innerHTML=`<div class="gala-caja"><div class="gala-num">Premio ${galaPaso} de ${PREMIOS.length}</div>
+      <h3>${c.t}</h3><p class="desc">${c.d}</p>
+      <div id="sobre"><button class="btn btn-oro btn-grande" id="abrirSobre">✉️ Abrir el sobre</button></div></div>`;
+    $('#abrirSobre').onclick=()=>{
+      $('#sobre').innerHTML='<div class="redoble">🥁 🥁 🥁</div><p>Y el Camello de Oro es para…</p>';
+      setTimeout(()=>{
+        const w=ganadores(c.id);
+        $('#sobre').innerHTML = !w.ids.length ? `<p class="gala-nadie">Nadie ha votado aquí… 🦗 Premio desierto.</p>`
+          : `<div class="gala-ganador">${w.ids.map(id=>`<div>${AV(id,'grande')}<b>${P[id].nombre}</b></div>`).join('')}</div>
+             <div class="gala-titulo">${w.ids.length>1?'¡EMPATE! ':''}${c.titulo}</div>
+             <p>${w.votos} voto${w.votos>1?'s':''} ${pick(['👏👏👏','🔥🔥','😂😂😂','🐪🏆'])}</p>`;
+        $('#sobre').insertAdjacentHTML('beforeend',`<button class="btn btn-oro btn-grande" id="galaSig">${galaPaso<PREMIOS.length?'➡️ Siguiente premio':'🏁 Ver el palmarés final'}</button>`);
+        $('#galaSig').onclick=()=>{galaPaso++; pintarGala(); scrollTo({top:$('#tabPremios').offsetTop,behavior:'smooth'})};
+        if(w.ids.length) lanzarConfeti();
+      },2200);
+    };
+    return;
+  } else {
+    g.innerHTML=`<div class="gala-caja"><h3>🏆 Palmarés Camello de Oro 2026</h3>
+      ${PREMIOS.map(c=>{const w=ganadores(c.id); return `<div class="palmares"><span>${w.ids.map(id=>AV(id,'mini')).join('')}</span><div><b>${c.titulo}</b><br>${w.ids.length?w.ids.map(id=>P[id].nombre).join(' y '):'Desierto'}</div></div>`}).join('')}
+      <button class="btn btn-oro btn-grande" id="galaWhats">📲 Mandar el palmarés al grupo</button>
+      <button class="btn btn-sec" id="galaOtra" style="width:100%">🔁 Repetir la gala</button></div>`;
+    $('#galaWhats').onclick=()=>{
+      const t=['🏆 PALMARÉS CAMELLO DE ORO 2026 🐪',''].concat(PREMIOS.map(c=>{const w=ganadores(c.id); return `${c.titulo}: ${w.ids.length?w.ids.map(id=>P[id].nombre).join(' y '):'desierto'}`}));
+      window.open('https://wa.me/?text='+encodeURIComponent(t.join('\n')),'_blank');
+    };
+    $('#galaOtra').onclick=()=>{galaPaso=0; pintarGala()};
+    return;
+  }
+  const s=$('#galaSig'); if(s) s.onclick=()=>{galaPaso++; pintarGala()};
+}
 function pintarPremios(){
+  const gala=esGala();
+  $('#gala').classList.toggle('oculto',!gala);
+  $('#votacion').classList.toggle('oculto',gala);
+  $('#avisoGala').innerHTML = gala ? '' : `<div class="lema">🎬 Gala de entrega de premios: <b>5 de enero a las 21:00</b>.<br>Quedan ${falta()}. Después se cierran las votaciones.</div>`;
+  if(gala){ if(!$('#gala').innerHTML) pintarGala(); return }
   const mios=VOTOS[YO]||{};
   const votantes=Object.keys(VOTOS).filter(k=>P[k]&&Object.keys(VOTOS[k]||{}).length).length;
   // Salón de la fama (líderes provisionales)
@@ -768,6 +857,7 @@ function pintarPremios(){
 }
 $('#premios').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-cat]'); if(!b||!YO) return;
+  if(esGala()){toast('🔒 Las votaciones ya están cerradas. ¡Toca ver la gala!'); return}
   const cat=b.dataset.cat, id=b.dataset.id;
   try{ await Store.save('votos',YO,{[cat]:id}); }catch(err){ toast('⚠️ No se pudo votar'); return }
   if(id===YO) toast(pick(['🙃 ¿Votarte a ti mismo/a? Los Reyes lo apuntan…','😂 Autovoto detectado. Respeto la sinceridad.']));
@@ -800,7 +890,7 @@ function repintar(){
   pintarPersonas();
   pintarInicio();
   if(!$('#tabBuzon').classList.contains('oculto')) pintarBuzon();
-  if(!$('#tabPremios').classList.contains('oculto')) pintarPremios();
+  if(!$('#tabPremios').classList.contains('oculto') && !esGala()) pintarPremios();
 }
 
 /* =================== Buzón =================== */
@@ -822,8 +912,7 @@ function pintarBuzon(){
       <span class="sello ${cls}">${txt}</span>
       <div class="cab">${AV(p.id)}<b>${p.nombre}</b></div>
       <ul>${c.deseos.slice(0,4).map(d=>`<li>${esc(d.texto)}${d.donde?' <small class="dnd">📍</small>':''}</li>`).join('')}${c.deseos.length>4?`<li>…y ${c.deseos.length-4} más 😳</li>`:''}</ul>
-      <div class="medidor">Bondad declarada: <b>${c.bondad??'?'}%</b><div class="m"><i style="width:${c.bondad}%;background:#9bbf7a"></i></div>
-      Según los Reyes: <b>${r.v}%</b><div class="m"><i style="width:${r.v}%;background:${cls==='si'?'#2e7d4f':cls==='rev'?'#d99a1c':'#b3261e'}"></i></div></div>
+      <div class="leer">👉 Toca para leerla entera</div>
       ${car?`<span class="chip">⚫ ${car} saco${car>1?'s':''} de carbón</span>`:''}
       ${(c.pullas||[]).length?`<span class="chip">💬 ${c.pullas.length} pulla${c.pullas.length>1?'s':''}</span>`:''}
     </div>`;
@@ -851,10 +940,10 @@ function abrirCarta(id,c=CARTAS[id]){
     ${(c.carbon||[]).length?`<p class="mano">Y por cierto, para estos traed carbón:</p><ul class="mano">${c.carbon.map(k=>`<li>${P[k.para]?AV(k.para,'mini'):''} ${esc(P[k.para]?.nombre||'?')}${k.motivo?` — ${esc(k.motivo)}`:''}${P[k.para]?.bebe?' <small style="font-family:Nunito;font-size:12px;color:#b3261e">(rebotado: carbón para ti 😂)</small>':''}</li>`).join('')}</ul>`:''}
     ${c.posdata?`<p class="mano">P.D.: ${esc(c.posdata)}</p>`:''}
     <p class="mano firma">Firmado: ${esc(p.nombre)} ${AV(p.id,'mini')}</p>
-    <div class="veredicto"><b>📜 Veredicto de los Reyes:</b> ${ver}<br>
+    <details class="veredicto"><summary><b>📜 Lo que opinan los Reyes</b> (toca para verlo)</summary>${ver}<br>
       Bondad declarada ${c.bondad??'?'}% → <b>real ${r.v}%</b>. <i>${esc(r.nota)}</i>
       ${car.length?`<br>⚫ Carbón recibido: ${car.map(k=>`${P[k.de]?.nombre}${k.rebote?' (le ha rebotado)':''}${k.motivo?` dice "${esc(k.motivo)}"`:''}`).join('; ')}`:''}
-    </div>
+    </details>
     <div class="pullas no-print">
       <b>💬 Pullas de la familia</b>
       <div id="listaPullas">${pullas.map(x=>`<div class="pulla"><b>${P[x.de]?AV(x.de,'mini'):''} ${esc(P[x.de]?.nombre||'?')}:</b> ${esc(x.texto)}</div>`).join('')||'<div style="opacity:.6;font-size:14px">Nadie ha opinado aún…</div>'}</div>
@@ -923,7 +1012,7 @@ async function arrancar(){
   } else $('#avisoDemo').classList.remove('oculto');
   await Store.init();
   cargarFotos();
-  Store.subscribe('votos',d=>{VOTOS=d||{}; if(!$('#tabPremios').classList.contains('oculto')) pintarPremios()});
+  Store.subscribe('votos',d=>{VOTOS=d||{}; if(!$('#tabPremios').classList.contains('oculto') && !esGala()) pintarPremios()});
   let primera=true;
   Store.subscribe('cartas',d=>{
     CARTAS=d||{};
