@@ -714,7 +714,7 @@ $('#addDeseo').onclick=()=>{filaDeseo().querySelector('.que').focus(); const n=$
 
 function cargarFormulario(){
   const p=P[YO], c=CARTAS[YO]||{};
-  $('#tituloForm').textContent = p.bebe ? 'Queridos Reyes Magos (escribe Noah, con ayuda):' : 'Queridos Reyes Magos:';
+  $('#tituloForm').textContent = p.bebe ? 'Hola, sus Majestades (escribe Noah, con ayuda):' : 'Hola, sus Majestades:';
   pintarBondad(c.bondad ?? (p.bebe?100:75));
   $('#fConfesion').value = c.confesion||'';
   $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{},{}]).forEach(d=>filaDeseo(d));
