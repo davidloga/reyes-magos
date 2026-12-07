@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carta a los Reyes Magos · Familia</title>
-<meta name="theme-color" content="#0d1640">
+<meta name="theme-color" content="#f1cf8f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-html{background:#070b22}
+html{background:#e7b56a}
 body{
   font-family:'Nunito',system-ui,sans-serif; color:#fff;
   background:radial-gradient(ellipse at top,#26357d 0%,var(--noche) 55%,#070b22 100%) fixed;
@@ -227,6 +227,51 @@ body{font-size:18px}
 .mano{font-size:25px}
 .cerrar{font-size:34px}
 #toast{font-size:19px;padding:16px 20px}
+
+/* ===== Paleta Roscón de Reyes ===== */
+:root{--masa:#f6deaa;--masa2:#e7b56a;--corteza:#b8651f;--naranja:#e8771e;--cereza:#c8102e;--fruta:#3f8f3a;--azucar:#fffaf0;--choco:#4a2a12}
+body{color:var(--choco);background:
+  radial-gradient(ellipse at 50% -10%,#fff3d6 0%,transparent 55%),
+  linear-gradient(180deg,var(--masa) 0%,#f0c886 60%,var(--masa2) 100%) fixed}
+.estrella{filter:none}
+@keyframes brilla{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 4px #fff)}50%{transform:scale(1.15) rotate(8deg);filter:drop-shadow(0 0 12px #fff)}}
+h1{color:var(--cereza);text-shadow:0 2px 0 #fff,0 4px 0 rgba(120,50,10,.25)}
+.sub{color:var(--corteza);font-weight:700;opacity:1}
+.cuenta{background:var(--azucar);border:2px solid var(--naranja);color:var(--choco)}
+.cuenta b{color:var(--cereza)}
+.ticker{background:var(--azucar);border:2px dashed var(--fruta);color:var(--choco)}
+.ticker b{color:var(--fruta)}
+.aviso{background:#fff1d6;border-color:var(--naranja);color:var(--choco)}
+.quien h2,.seccion h2,.saludo h2{color:var(--cereza);text-shadow:0 2px 0 #fff}
+.quien p,.seccion > p{color:var(--choco)}
+.persona,.opcion,.premio{background:var(--azucar);color:var(--choco);border:3px solid var(--naranja);box-shadow:0 6px 0 var(--corteza),0 10px 20px rgba(120,60,10,.2)}
+.persona:hover,.persona:focus{border-color:var(--cereza);box-shadow:0 6px 0 var(--cereza),0 10px 20px rgba(120,60,10,.25)}
+.persona .ok{background:#d9efd5;color:var(--fruta);font-weight:800}
+.persona .no{background:#fbd9d9;color:var(--cereza);font-weight:800}
+.opcion b{color:var(--cereza)}
+.opcion small{color:var(--choco);opacity:.85}
+.btn-oro{background:linear-gradient(180deg,#ff9b3d,var(--naranja));color:#fff;box-shadow:0 5px 0 var(--corteza);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn-link{color:var(--corteza)}
+.btn-sec{background:var(--fruta);color:#fff}
+.btn-rojo{background:var(--cereza)}
+.btn-mini{background:var(--corteza);color:#fff}
+.volver{background:var(--azucar);color:var(--choco);border:2px solid var(--corteza)}
+.ranking{background:var(--azucar);border:2px solid var(--naranja);color:var(--choco)}
+.ranking h3{color:var(--cereza)}
+.rk .barra-c{background:#f1e3c8}
+.res .rk .barra-c i{background:linear-gradient(90deg,var(--naranja),var(--cereza))}
+.salon div{background:#fff1d6;border-color:var(--naranja)}
+.premio .desc{opacity:.8}
+.votos button{background:#fff1d6;color:var(--choco);border:2px solid #f0d2a0}
+.votos button.mio{border-color:var(--cereza);background:#ffd9c2}
+.carta.vacia{background:rgba(255,250,240,.55);color:var(--choco);border-color:var(--corteza)}
+.av img{border-color:var(--naranja)}
+.num{background:var(--cereza)}
+.opc-bondad button.sel{border-color:var(--naranja);background:#ffe1c2}
+.saludo p{color:var(--choco);font-weight:700}
+footer{color:var(--choco);opacity:.7}
+#toast{background:var(--cereza);color:#fff}
+.modal{background:rgba(74,42,18,.6)}
 
 @media print{
   body{background:#fff} #nieve,header,.barra,.wrap>*:not(#modal),#toast,.cerrar,.no-print,footer{display:none!important}
@@ -799,16 +844,18 @@ $('#modal').onclick=e=>{if(e.target.id==='modal'){$('#modal').classList.remove('
 const cv=$('#nieve'), cx=cv.getContext('2d'); let copos=[], confeti=[];
 function tam(){cv.width=innerWidth; cv.height=innerHeight}
 addEventListener('resize',tam); tam();
-for(let i=0;i<70;i++) copos.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2});
+const FRUTA=['#c8102e','#3f8f3a','#e8771e','#f2c14e'];
+for(let i=0;i<70;i++){const f=Math.random()<.25; copos.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:f?Math.random()*3+3:Math.random()*2.5+1,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2,c:f?FRUTA[i%4]:'rgba(255,255,255,.95)',f})}
 function lanzarConfeti(){
-  const cols=['#f2c14e','#ffffff','#b3261e','#2e7d4f','#7fb3ff'];
+  const cols=['#e8771e','#ffffff','#c8102e','#3f8f3a','#f2c14e'];
   for(let i=0;i<120;i++) confeti.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,c:pick(cols),s:Math.random()*6+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,vida:140});
 }
 function loop(){
   cx.clearRect(0,0,cv.width,cv.height);
-  cx.fillStyle='rgba(255,255,255,.8)';
   for(const c of copos){c.y+=c.v;c.o+=.01;c.x+=Math.sin(c.o)*.4; if(c.y>cv.height){c.y=-5;c.x=Math.random()*cv.width}
-    cx.beginPath();cx.arc(c.x,c.y,c.r,0,7);cx.fill()}
+    cx.fillStyle=c.c;
+    if(c.f){cx.save();cx.translate(c.x,c.y);cx.rotate(c.o);cx.fillRect(-c.r,-c.r*.7,c.r*2,c.r*1.4);cx.restore()}
+    else{cx.beginPath();cx.arc(c.x,c.y,c.r,0,7);cx.fill()}}
   confeti=confeti.filter(p=>p.vida-->0);
   for(const p of confeti){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
   requestAnimationFrame(loop);
