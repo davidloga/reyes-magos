@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta a los Reyes Magos · Familia</title>
+<meta name="theme-color" content="#0d1640">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<script>
+  /* ===== CONFIGURACIÓN: pega aquí la config de Firebase (ver README) ===== */
+  // Si lo dejas en null, la app funciona en "modo prueba" (solo guarda en este dispositivo).
+  const FIREBASE_CONFIG = null;
+  /* Ejemplo:
+  const FIREBASE_CONFIG = {
+    apiKey: "AIza...",
+    authDomain: "reyes-familia.firebaseapp.com",
+    projectId: "reyes-familia",
+    storageBucket: "reyes-familia.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abc123"
+  };
+  */
+</script>
+<style>
+:root{
+  --noche:#0d1640; --noche2:#18245e; --oro:#f2c14e; --oro2:#d99a1c;
+  --perg:#f7ecd2; --perg2:#ead8b0; --tinta:#3b2a1a; --rojo:#b3261e; --verde:#2e7d4f;
+  --radio:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:#070b22}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:#fff;
+  background:radial-gradient(ellipse at top,#26357d 0%,var(--noche) 55%,#070b22 100%) fixed;
+  min-height:100vh; overflow-x:hidden;
+}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:16px 14px 90px}
+header{text-align:center;padding:18px 0 6px}
+.estrella{font-size:42px;display:inline-block;animation:brilla 2.4s ease-in-out infinite}
+@keyframes brilla{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 6px var(--oro))}50%{transform:scale(1.15) rotate(8deg);filter:drop-shadow(0 0 18px var(--oro))}}
+h1{font-family:'Cinzel Decorative',Georgia,serif;color:var(--oro);margin:6px 0 2px;font-size:clamp(24px,6vw,40px);text-shadow:0 2px 0 #7a5410}
+.sub{opacity:.85;margin:0 0 6px}
+.cuenta{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(242,193,78,.4);padding:6px 14px;border-radius:999px;font-weight:700;margin-top:6px}
+.cuenta b{color:var(--oro)}
+.camellos{height:34px;position:relative;overflow:hidden;margin:6px 0 4px}
+.camellos span{position:absolute;font-size:26px;animation:anda 22s linear infinite;white-space:nowrap}
+@keyframes anda{from{left:-160px}to{left:110%}}
+.aviso{background:#5a3b00;border:1px dashed var(--oro);color:#ffe7ad;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+
+/* Selector de persona */
+.quien h2,.seccion h2{font-family:'Cinzel Decorative',Georgia,serif;color:var(--oro);text-align:center;font-size:22px}
+.grid-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.persona{background:linear-gradient(160deg,var(--noche2),#0f1a4d);border:2px solid rgba(242,193,78,.35);border-radius:var(--radio);padding:14px 8px;text-align:center;cursor:pointer;color:#fff;font:inherit;transition:.2s}
+.persona:hover,.persona:focus{transform:translateY(-3px);border-color:var(--oro);outline:none;box-shadow:0 8px 24px rgba(242,193,78,.25)}
+.persona .av{font-size:44px;display:block}
+.persona .nm{font-weight:800;font-size:17px;display:block;margin-top:4px}
+.persona .ap{font-size:12px;opacity:.75;display:block;min-height:16px}
+.persona .ok{font-size:11px;margin-top:6px;display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(46,125,79,.4)}
+.persona .no{font-size:11px;margin-top:6px;display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(179,38,30,.4)}
+
+/* Barra superior y pestañas */
+.barra{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
+.yo{display:flex;align-items:center;gap:8px;font-weight:800}
+.yo .av{font-size:28px}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.07);padding:4px;border-radius:999px}
+.tab{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--oro);color:var(--noche)}
+.btn{border:0;font:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:10px 18px;transition:.15s}
+.btn:active{transform:scale(.96)}
+.btn-oro{background:linear-gradient(180deg,#ffd76e,var(--oro2));color:#3a2600;box-shadow:0 4px 0 #8a5c08}
+.btn-link{background:transparent;color:#cfd6ff;text-decoration:underline;padding:6px}
+.btn-mini{padding:6px 12px;font-size:14px;background:rgba(255,255,255,.12);color:#fff}
+.btn-rojo{background:var(--rojo);color:#fff}
+
+/* Pergamino */
+.perg{
+  background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,.5),transparent 40%),
+    linear-gradient(180deg,var(--perg),var(--perg2));
+  color:var(--tinta);border-radius:6px;padding:26px 22px 30px;position:relative;
+  box-shadow:0 18px 40px rgba(0,0,0,.45), inset 0 0 40px rgba(140,90,30,.25);
+}
+.perg:before,.perg:after{content:"";position:absolute;left:-8px;right:-8px;height:18px;border-radius:10px;background:linear-gradient(180deg,#c9a26a,#8e6634)}
+.perg:before{top:-10px}.perg:after{bottom:-10px}
+.perg h3{font-family:'Cinzel Decorative',Georgia,serif;margin:0 0 10px;font-size:20px;color:#6b3f0f}
+.perg label{display:block;font-weight:800;margin:16px 0 6px}
+.perg .ayuda{font-size:13px;opacity:.7;font-weight:400}
+.mano{font-family:'Caveat',cursive;font-size:22px;color:#2a1b0c}
+.perg input[type=text],.perg textarea,.perg select{
+  width:100%;font-family:'Caveat',cursive;font-size:22px;color:#2a1b0c;background:rgba(255,255,255,.35);
+  border:0;border-bottom:2px dashed #b08950;border-radius:6px 6px 0 0;padding:6px 8px;outline:none
+}
+.perg textarea{min-height:80px;resize:vertical;line-height:1.3}
+.perg input:focus,.perg textarea:focus,.perg select:focus{background:rgba(255,255,255,.6)}
+.fila{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.fila > *{flex:1}
+.fila .x{flex:0 0 auto;background:transparent;border:0;font-size:20px;cursor:pointer;color:#8a2a1a}
+.fila select.antojo{flex:0 0 140px;font-family:'Nunito',sans-serif;font-size:14px}
+.slider{width:100%;accent-color:var(--oro2)}
+.bondad-txt{font-family:'Caveat',cursive;font-size:24px;text-align:center;margin-top:4px}
+.acciones{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.firma{text-align:right}
+
+/* Buzón */
+.ranking{background:rgba(0,0,0,.25);border:1px solid rgba(242,193,78,.3);border-radius:var(--radio);padding:12px 14px;margin-bottom:16px}
+.ranking h3{margin:0 0 8px;color:var(--oro);font-size:17px}
+.rk{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:15px}
+.rk .barra-c{height:12px;background:#222;border-radius:6px;flex:1;overflow:hidden}
+.rk .barra-c i{display:block;height:100%;background:linear-gradient(90deg,#444,#111);border-right:2px solid #000}
+.cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.carta{background:linear-gradient(180deg,var(--perg),var(--perg2));color:var(--tinta);border-radius:12px;padding:14px;position:relative;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:.2s;transform:rotate(var(--rot,0deg))}
+.carta:hover{transform:rotate(0) translateY(-4px)}
+.carta.vacia{background:rgba(255,255,255,.06);color:#fff;border:2px dashed rgba(255,255,255,.25);box-shadow:none;cursor:default}
+.carta .cab{display:flex;align-items:center;gap:8px}
+.carta .cab .av{font-size:34px}
+.carta .cab b{font-size:18px}
+.carta ul{margin:8px 0 0;padding-left:18px}
+.carta li{font-family:'Caveat',cursive;font-size:20px;line-height:1.15}
+.sello{position:absolute;top:10px;right:10px;font-weight:800;font-size:12px;letter-spacing:.5px;padding:4px 8px;border:3px solid currentColor;border-radius:8px;transform:rotate(12deg);text-transform:uppercase;opacity:.85}
+.sello.si{color:var(--verde)} .sello.rev{color:#b5770a} .sello.nop{color:var(--rojo)}
+.medidor{margin-top:8px;font-size:13px}
+.medidor .m{height:10px;background:rgba(0,0,0,.12);border-radius:6px;overflow:hidden;margin:3px 0}
+.medidor .m i{display:block;height:100%}
+.chip{display:inline-block;font-size:12px;background:rgba(0,0,0,.08);padding:2px 8px;border-radius:999px;margin:6px 4px 0 0}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(5,8,25,.75);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+.modal.on{display:flex}
+.modal .perg{max-width:620px;width:100%;animation:desenrolla .5s ease-out}
+@keyframes desenrolla{from{transform:scaleY(.1);opacity:0}to{transform:scaleY(1);opacity:1}}
+.cerrar{position:absolute;top:8px;right:12px;background:transparent;border:0;font-size:26px;cursor:pointer;color:#6b3f0f;z-index:2}
+.pullas{margin-top:14px;border-top:2px dashed #b08950;padding-top:10px}
+.pulla{background:rgba(255,255,255,.45);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:15px}
+.pulla b{color:#6b3f0f}
+.veredicto{background:rgba(107,63,15,.1);border-left:4px solid #6b3f0f;padding:8px 10px;border-radius:6px;margin-top:12px;font-size:15px}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--oro);color:var(--noche);font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:60;transition:.35s;max-width:92vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+
+.oculto{display:none!important}
+.av img{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid var(--oro);box-shadow:0 2px 8px rgba(0,0,0,.35);background:#fff}
+.persona .av img{width:76px;height:76px;border-width:3px}
+.av.mini{font-size:22px}
+.ticker{background:rgba(0,0,0,.3);border:1px solid rgba(242,193,78,.35);border-radius:14px;padding:8px 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;margin:8px 0;min-height:56px}
+.ticker b{color:var(--oro);white-space:nowrap}
+.ticker span{transition:opacity .4s}
+.control{max-width:520px;margin:10px auto;text-align:center}
+.control .q{font-family:'Caveat',cursive;font-size:30px;margin:10px 0 14px}
+.control .resp{display:flex;flex-direction:column;gap:10px}
+.control .resp .btn{background:#6b3f0f;color:#fff}
+.premio{background:linear-gradient(160deg,var(--noche2),#0f1a4d);border:2px solid rgba(242,193,78,.35);border-radius:var(--radio);padding:14px;margin-bottom:14px}
+.premio h4{margin:0 0 4px;font-size:17px}
+.premio .desc{font-size:13px;opacity:.75;margin-bottom:10px}
+.votos{display:flex;flex-wrap:wrap;gap:6px}
+.votos button{background:rgba(255,255,255,.08);border:2px solid transparent;color:#fff;border-radius:14px;padding:6px 8px;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.votos button.mio{border-color:var(--oro);background:rgba(242,193,78,.2)}
+.res{margin-top:10px}
+.res .rk{font-size:14px}
+.res .rk .barra-c i{background:linear-gradient(90deg,var(--oro2),var(--oro))}
+.salon{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.salon div{background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.4);border-radius:14px;padding:10px;text-align:center;font-size:13px}
+.salon .av{font-size:30px;display:block}
+.excusa{background:#6b3f0f;color:#fff;margin-top:6px}
+footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
+
+@media print{
+  body{background:#fff} #nieve,header,.barra,.wrap>*:not(#modal),#toast,.cerrar,.no-print,footer{display:none!important}
+  .modal{position:static;display:block!important;background:#fff;padding:0}
+  .modal .perg{box-shadow:none;animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="nieve"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="estrella">⭐</div>
+    <h1>Carta a los Reyes Magos</h1>
+    <p class="sub">Buzón oficial de la familia · Navidad 2026</p>
+    <div class="cuenta" id="cuenta"></div>
+    <div class="camellos"><span>🐪👑 🐪👑 🐪👑 &nbsp;&nbsp;🎁🎁</span></div>
+  </header>
+
+  <div class="ticker"><b>📡 Última hora desde Oriente:</b><span id="ticker"></span></div>
+
+  <div id="avisoDemo" class="aviso oculto">🧪 <b>Modo prueba:</b> las cartas solo se guardan en este dispositivo. Para que toda la familia las vea, falta pegar la configuración de Firebase (instrucciones en el README).</div>
+
+  <!-- Pantalla: ¿quién eres? -->
+  <section id="pQuien" class="quien">
+    <h2>¿Quién eres?</h2>
+    <p style="text-align:center;opacity:.8;margin-top:-6px">Elige tu nombre. Sin trampas: Melchor lo está viendo todo 👀</p>
+    <div class="grid-p" id="gridPersonas"></div>
+  </section>
+
+  <!-- Control de seguridad -->
+  <section id="pControl" class="oculto">
+    <div class="perg control">
+      <h3>🛂 Control de seguridad del Palacio Real de Oriente</h3>
+      <div id="ctrlQuien" class="av" style="font-size:60px"></div>
+      <p style="margin:6px 0 0">Para confirmar tu identidad, responde con sinceridad:</p>
+      <div class="q" id="ctrlQ"></div>
+      <div class="resp" id="ctrlR"></div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="pApp" class="oculto">
+    <div class="barra">
+      <div class="yo"><span class="av" id="yoAv"></span><span id="yoNm"></span><button class="btn btn-link" id="btnCambiar">(no soy yo)</button></div>
+      <div class="tabs">
+        <button class="tab on" data-tab="mia">✍️ Mi carta</button>
+        <button class="tab" data-tab="buzon">📮 Buzón</button>
+        <button class="tab" data-tab="premios">🏆 Premios</button>
+      </div>
+    </div>
+
+    <!-- Mi carta -->
+    <div id="tabMia">
+      <div class="perg" id="formCarta">
+        <h3 id="tituloForm">Queridos Reyes Magos:</h3>
+
+        <label>¿A qué Rey va dirigida? <span class="ayuda">(cada uno tiene su enchufe)</span></label>
+        <select id="fRey">
+          <option>A los tres, por si acaso</option>
+          <option>A Melchor</option>
+          <option>A Gaspar</option>
+          <option>A Baltasar (el que de verdad trae las cosas)</option>
+          <option>Al paje, que es más fácil de convencer</option>
+        </select>
+
+        <label>Este año me he portado… <span class="ayuda">(sé sincero/a, se nota)</span></label>
+        <input type="range" min="0" max="100" value="80" class="slider" id="fBondad">
+        <div class="bondad-txt" id="fBondadTxt"></div>
+
+        <label>Confesiones y excusas <span class="ayuda">(lo que pasó con el turrón, etc.)</span></label>
+        <textarea id="fConfesion" placeholder="Reconozco que…"></textarea>
+        <button class="btn btn-mini excusa" id="btnExcusa">🎲 Excusómetro: dame una excusa</button>
+
+        <label>Lo que pido este año 🎁</label>
+        <div id="listaDeseos"></div>
+        <button class="btn btn-mini" style="background:#6b3f0f" id="addDeseo">+ Añadir deseo</button>
+
+        <label>Carbón para… ⚫ <span class="ayuda">(chivatazos a los Reyes, con pruebas)</span></label>
+        <div id="listaCarbon"></div>
+        <button class="btn btn-mini" style="background:#222" id="addCarbon">+ Pedir carbón para alguien</button>
+
+        <label>Algo más que quieras decirles</label>
+        <textarea id="fPosdata" placeholder="P.D.: dejaré turrón y leche para los camellos…"></textarea>
+
+        <p class="firma mano" id="firma"></p>
+
+        <div class="acciones">
+          <button class="btn btn-oro" id="btnGuardar">📮 Echar al buzón</button>
+          <button class="btn btn-mini" id="btnVerMia" style="background:#6b3f0f">👁️ Ver cómo queda</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premios -->
+    <div id="tabPremios" class="oculto seccion">
+      <h2>🐪 Premios Camello de Oro 2026</h2>
+      <p style="text-align:center;opacity:.8;margin-top:-8px">Vota en cada categoría. Los resultados se ven cuando votas. El voto es secreto… más o menos.</p>
+      <div id="salon"></div>
+      <div id="premios"></div>
+    </div>
+
+    <!-- Buzón -->
+    <div id="tabBuzon" class="oculto seccion">
+      <div class="ranking" id="ranking"></div>
+      <div class="cartas" id="cartas"></div>
+    </div>
+  </section>
+
+  <footer>Hecho con turrón y cariño · Los Reyes no se hacen responsables del carbón recibido</footer>
+</div>
+
+<!-- Modal carta completa -->
+<div class="modal" id="modal">
+  <div class="perg" id="modalPerg">
+    <button class="cerrar no-print" id="cerrarModal" aria-label="Cerrar">✕</button>
+    <div id="modalCont"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =================== Datos de la familia =================== */
+const FAMILIA = [
+  {id:'jesus',  nombre:'Jesús',  av:'🧔',  apodo:''},
+  {id:'pili',   nombre:'Pili',   av:'👩',  apodo:''},
+  {id:'david',  nombre:'David',  av:'👨‍🔧', apodo:''},
+  {id:'sara',   nombre:'Sara',   av:'👩‍🦰', apodo:''},
+  {id:'manolo', nombre:'Manolo', av:'👴',  apodo:''},
+  {id:'mari',   nombre:'Mari',   av:'👵',  apodo:''},
+  {id:'noah',   nombre:'Noah',   av:'👶',  apodo:'(la escriben sus papis)', bebe:true},
+];
+const P = Object.fromEntries(FAMILIA.map(p=>[p.id,p]));
+// Fotos: pon fotos/jesus.jpg, fotos/pili.jpg… en el repositorio. Si no existe, se usa el emoji.
+const FOTOS_EXT = 'jpg';
+function AVin(id){const p=P[id]; if(!p) return '❓'; return p.fotoOk?`<img src="fotos/${id}.${FOTOS_EXT}" alt="${p.nombre}">`:p.av}
+function AV(id,cls=''){return `<span class="av ${cls}">${AVin(id)}</span>`}
+function cargarFotos(){FAMILIA.forEach(p=>{const i=new Image(); i.onload=()=>{p.fotoOk=true; repintar()}; i.src=`fotos/${p.id}.${FOTOS_EXT}`})}
+
+/* =================== Utilidades =================== */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+function hash(str){let h=2166136261;for(const c of str){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return Math.abs(h)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3600)}
+const ls = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* =================== Almacenamiento =================== */
+// Interfaz común: init(), subscribe(cb), save(id,data), addPulla(id,pulla)
+const memoria = {}; // respaldo si localStorage falla
+const DemoStore = {
+  subs:{}, key:c=>'reyes_demo_'+c,
+  all(c){return ls.get(this.key(c)) || memoria[c] || {}},
+  write(c,d){memoria[c]=d; ls.set(this.key(c),d); (this.subs[c]||[]).forEach(f=>f(d))},
+  async init(){},
+  subscribe(c,cb){(this.subs[c]=this.subs[c]||[]).push(cb); cb(this.all(c))},
+  async save(c,id,data){const d=this.all(c); d[id]={...(d[id]||{}),...data}; this.write(c,d)},
+  async push(c,id,campo,item){const d=this.all(c); d[id]=d[id]||{}; d[id][campo]=[...(d[id][campo]||[]),item]; this.write(c,d)}
+};
+const FireStore = {
+  db:null,
+  load(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})},
+  async init(){
+    const v='10.12.2';
+    await this.load(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);
+    await this.load(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`);
+    firebase.initializeApp(FIREBASE_CONFIG);
+    this.db = firebase.firestore();
+  },
+  subscribe(c,cb){
+    this.db.collection(c).onSnapshot(snap=>{const d={}; snap.forEach(doc=>d[doc.id]=doc.data()); cb(d)},
+      err=>{console.error(err); toast('⚠️ No puedo leer el buzón. ¿Están bien las reglas de Firebase?')});
+  },
+  async save(c,id,data){await this.db.collection(c).doc(id).set(data,{merge:true})},
+  async push(c,id,campo,item){await this.db.collection(c).doc(id).set({[campo]:firebase.firestore.FieldValue.arrayUnion(item)},{merge:true})}
+};
+let Store = DemoStore;
+let VOTOS = {};
+let CARTAS = {};
+
+/* =================== Textos graciosos =================== */
+function textoBondad(v){
+  if(v>=98) return '😇 Un santo. Literalmente. (Nadie se lo cree)';
+  if(v>=85) return '🙂 Muy bien… salvo aquel día que todos sabemos';
+  if(v>=70) return '😏 Bien, con algún "incidente" sin importancia';
+  if(v>=50) return '😬 Regular, tirando a "ya veremos"';
+  if(v>=30) return '🙈 Mejor no entrar en detalles';
+  if(v>=10) return '😈 Los camellos se niegan a parar en mi casa';
+  return '⚫ Tengo el carbón ya reservado y lo sé';
+}
+const GUARDADO = [
+  '📮 ¡Carta enviada! Un paje la está leyendo… y se está riendo.',
+  '🐪 Recibida. Los camellos han puesto cara rara, pero recibida.',
+  '👑 Melchor dice que "lo estudiará". Mala señal.',
+  '✨ Enviada. Baltasar ha subrayado varias cosas en rojo.',
+  '📜 Carta archivada en el expediente "Casos dudosos".',
+  '🎁 Gaspar ha dicho "este año sí". No te lo creas mucho.'
+];
+const VEREDICTOS = {
+  si:  ['Los Reyes aprueban la carta. Increíble pero cierto.','Aprobado por los tres Reyes (Gaspar dudó un poco).','Expediente limpio. Sospechosamente limpio.'],
+  rev: ['Los pajes están revisando las cámaras de seguridad.','Aprobado a medias: traerán la mitad de la lista y un calcetín.','Pendiente de la declaración de los testigos.'],
+  nop: ['Los Reyes han pedido un segundo saco de carbón.','Denegado. Los camellos se han negado en redondo.','Rechazado por "falta de pruebas de buen comportamiento".']
+};
+const PULLAS_RAPIDAS = ['¿Y lo del turrón qué? 🤔','Eso no te lo crees ni tú 😂','Te veo con carbón este año ⚫','¡Apoyo esta carta! 👏','Los Reyes ya lo saben todo 👀'];
+
+/* Bondad "según los Reyes": la declarada, corregida por la investigación real */
+function bondadReal(id,c){
+  const p=P[id]; if(p?.bebe) return {v:100, nota:'Los bebés tienen inmunidad diplomática total. 👶✨'};
+  const decl = Number(c.bondad ?? 70);
+  let pen = 5 + hash(id+(c.confesion||'')+(c.deseos||[]).map(d=>d.texto).join('')) % 25;
+  const notas=[];
+  if(decl>=95){pen+=15; notas.push('declararse "casi santo" resta puntos por chulería')}
+  const carbones = carbonRecibido(id).length; pen += carbones*7;
+  if(carbones) notas.push(`${carbones} chivatazo${carbones>1?'s':''} de la familia`);
+  const n=(c.deseos||[]).length; if(n>6){pen+=8; notas.push('lista sospechosamente larga')}
+  if((c.confesion||'').trim().length>20){pen-=8; notas.push('bonus por confesar')}
+  const v=Math.max(0,Math.min(100,decl-pen));
+  return {v, nota: notas.length? 'Ajuste por: '+notas.join(', ')+'.' : 'Ajuste por "cosas que los Reyes saben".'};
+}
+function sello(v){return v>=70?['si','Aprobado']:v>=40?['rev','En revisión']:['nop','Ni de broma']}
+
+/* Carbón recibido por cada persona (el carbón para Noah rebota al que lo pide) */
+function carbonRecibido(id){
+  const r=[];
+  for(const [de,c] of Object.entries(CARTAS)){
+    for(const k of (c.carbon||[])){
+      if(!k.para) continue;
+      const destino = P[k.para]?.bebe ? de : k.para;
+      if(destino===id) r.push({de, motivo:k.motivo, rebote: P[k.para]?.bebe});
+    }
+  }
+  return r;
+}
+
+/* =================== Cuenta atrás =================== */
+function cuentaAtras(){
+  const ahora=new Date();
+  let reyes=new Date(ahora.getFullYear(),0,6);
+  if(ahora>new Date(ahora.getFullYear(),0,7)) reyes=new Date(ahora.getFullYear()+1,0,6);
+  const dias=Math.ceil((reyes-ahora)/86400000);
+  $('#cuenta').innerHTML = dias>0 ? `👑 Faltan <b>${dias}</b> día${dias>1?'s':''} para los Reyes` : '🎁 ¡Hoy han venido los Reyes!';
+}
+
+/* =================== Selector de persona =================== */
+let YO = ls.get('reyes_yo');
+function pintarPersonas(){
+  $('#gridPersonas').innerHTML = FAMILIA.map(p=>{
+    const tiene = CARTAS[p.id]?.deseos?.length;
+    return `<button class="persona" data-id="${p.id}">${AV(p.id)}<span class="nm">${p.nombre}</span><span class="ap">${p.apodo}</span>
+      <span class="${tiene?'ok':'no'}">${tiene?'✓ carta enviada':'sin carta aún'}</span></button>`;
+  }).join('');
+}
+$('#gridPersonas').addEventListener('click',e=>{
+  const b=e.target.closest('.persona'); if(!b) return;
+  control(b.dataset.id);
+});
+const PREGUNTAS = [
+  ['¿Cuántos polvorones te caben en la boca sin beber agua?',['Uno, soy una persona civilizada','Tres y silbo','Los que me echen']],
+  ['¿Qué haces con un regalo que no te gusta?',['Sonrío y digo "¡qué bonito!"','Lo regalo el año que viene','Ticket regalo, sin piedad']],
+  ['¿Quién se come el último trozo de roscón?',['Yo, obviamente','Lo dejo… y vuelvo a por él a las 3 de la mañana','Echo la culpa a Noah']],
+  ['Di la contraseña secreta de los Reyes:',['Oro, incienso y mirra','Turrón del duro','1234']],
+  ['¿A qué hora te levantas el día de Reyes?',['A las 6, como un niño','Cuando huela a chocolate','¿Hay que levantarse?']],
+  ['¿Cuánto tardas en desenvolver un regalo?',['0,3 segundos','Lo abro despacito para guardar el papel','Que me lo abra otro']],
+  ['¿Qué dejas a los camellos?',['Agua, como manda la tradición','Turrón (el que no le gusta a nadie)','Nada, que se busquen la vida']],
+];
+const PREGUNTA_NOAH = ['¿Quién está escribiendo esto de verdad?',['Papá','Mamá','Noah, que es un genio precoz']];
+const PASA = [
+  '✅ Identidad confirmada. Es justo lo que diría {n}.',
+  '✅ Respuesta sospechosa, pero te dejamos pasar.',
+  '✅ El paje ha suspirado fuerte, pero adelante.',
+  '✅ Correcto. Bueno, no. Pero pasa.',
+  '✅ Huellas dactilares de turrón detectadas. Es {n}.'
+];
+function control(id){
+  const p=P[id], [q,rs]=p.bebe?PREGUNTA_NOAH:pick(PREGUNTAS);
+  $('#pQuien').classList.add('oculto'); $('#pControl').classList.remove('oculto');
+  $('#ctrlQuien').innerHTML=AVin(id)+`<div style="font-size:16px;font-weight:800">¿${p.nombre}?</div>`;
+  $('#ctrlQ').textContent=q;
+  $('#ctrlR').innerHTML=rs.map(r=>`<button class="btn">${esc(r)}</button>`).join('')+'<button class="btn btn-link" style="background:transparent;color:#6b3f0f" id="ctrlNo">Uy, no soy yo</button>';
+  $('#ctrlR').querySelectorAll('.btn:not(#ctrlNo)').forEach(b=>b.onclick=()=>{
+    YO=id; ls.set('reyes_yo',YO); $('#pControl').classList.add('oculto'); entrar(false);
+    toast(pick(PASA).replace('{n}',p.nombre));
+  });
+  $('#ctrlNo').onclick=()=>{$('#pControl').classList.add('oculto'); $('#pQuien').classList.remove('oculto')};
+}
+$('#btnCambiar').onclick=()=>{YO=null; ls.set('reyes_yo',null); $('#pApp').classList.add('oculto'); $('#pQuien').classList.remove('oculto'); pintarPersonas()};
+
+function entrar(saludo=true){
+  const p=P[YO]; if(!p){return}
+  $('#pQuien').classList.add('oculto'); $('#pApp').classList.remove('oculto');
+  $('#yoAv').innerHTML=AVin(p.id); $('#yoNm').textContent=p.nombre;
+  cargarFormulario();
+  if(saludo) toast(pick([`¡Hola, ${p.nombre}! Los Reyes te estaban esperando 👑`,`${p.nombre}, tu expediente ya está sobre la mesa de Melchor 📁`,`Bienvenid@, ${p.nombre}. Los camellos te saludan 🐪`]));
+}
+
+/* =================== Pestañas =================== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  $('#tabMia').classList.toggle('oculto',t.dataset.tab!=='mia');
+  $('#tabBuzon').classList.toggle('oculto',t.dataset.tab!=='buzon');
+  $('#tabPremios').classList.toggle('oculto',t.dataset.tab!=='premios');
+  if(t.dataset.tab==='buzon') pintarBuzon();
+  if(t.dataset.tab==='premios') pintarPremios();
+});
+
+/* =================== Formulario =================== */
+function filaDeseo(d={}){
+  const div=document.createElement('div'); div.className='fila deseo';
+  div.innerHTML=`<input type="text" maxlength="120" placeholder="Por ejemplo: una freidora de aire" value="${esc(d.texto||'')}">
+    <select class="antojo">
+      ${['Me haría ilusión','Lo necesito de verdad','O me lo traéis o me muero'].map(o=>`<option ${o===d.antojo?'selected':''}>${o}</option>`).join('')}
+    </select>
+    <button class="x" title="Quitar">✕</button>`;
+  div.querySelector('.x').onclick=()=>div.remove();
+  $('#listaDeseos').appendChild(div);
+}
+function filaCarbon(k={}){
+  const div=document.createElement('div'); div.className='fila carbon';
+  const opts=FAMILIA.filter(p=>p.id!==YO).map(p=>`<option value="${p.id}" ${p.id===k.para?'selected':''}>${p.av} ${p.nombre}</option>`).join('');
+  div.innerHTML=`<select class="para" style="flex:0 0 130px;font-family:Nunito,sans-serif;font-size:15px">${opts}</select>
+    <input type="text" maxlength="120" placeholder="Motivo: se comió mi turrón" value="${esc(k.motivo||'')}">
+    <button class="x" title="Quitar">✕</button>`;
+  div.querySelector('.x').onclick=()=>div.remove();
+  div.querySelector('.para').onchange=e=>{ if(P[e.target.value]?.bebe) toast('👶 ¿Carbón para un bebé? Los Reyes te lo van a devolver a ti…') };
+  $('#listaCarbon').appendChild(div);
+}
+$('#addDeseo').onclick=()=>{filaDeseo(); const n=$('#listaDeseos').children.length; if(n===7) toast('📜 Ojo, que la lista ya es larga. Los camellos tienen un límite de carga.')};
+$('#addCarbon').onclick=()=>filaCarbon();
+$('#fBondad').oninput=e=>$('#fBondadTxt').textContent=`${e.target.value}% · ${textoBondad(+e.target.value)}`;
+
+function cargarFormulario(){
+  const p=P[YO], c=CARTAS[YO]||{};
+  $('#tituloForm').textContent = p.bebe ? 'Queridos Reyes Magos (escribe Noah, con ayuda):' : 'Queridos Reyes Magos:';
+  $('#fRey').value = c.rey || 'A los tres, por si acaso';
+  $('#fBondad').value = c.bondad ?? (p.bebe?100:80);
+  $('#fBondad').dispatchEvent(new Event('input'));
+  $('#fConfesion').value = c.confesion||'';
+  $('#fPosdata').value = c.posdata||'';
+  $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{},{},{}]).forEach(filaDeseo);
+  $('#listaCarbon').innerHTML=''; (c.carbon||[]).forEach(filaCarbon);
+  $('#firma').textContent = `Con cariño (y algo de interés), ${p.nombre} ${p.av}`;
+}
+function leerFormulario(){
+  return {
+    nombre:P[YO].nombre,
+    rey:$('#fRey').value,
+    bondad:+$('#fBondad').value,
+    confesion:$('#fConfesion').value.trim().slice(0,800),
+    posdata:$('#fPosdata').value.trim().slice(0,800),
+    deseos:[...document.querySelectorAll('.deseo')].map(f=>({texto:f.querySelector('input').value.trim(),antojo:f.querySelector('select').value})).filter(d=>d.texto).slice(0,20),
+    carbon:[...document.querySelectorAll('.carbon')].map(f=>({para:f.querySelector('.para').value,motivo:f.querySelector('input').value.trim()})).filter(k=>k.para).slice(0,10),
+    actualizada:Date.now()
+  };
+}
+$('#btnGuardar').onclick=async()=>{
+  const d=leerFormulario();
+  if(!d.deseos.length){toast('🤨 ¿Una carta sin deseos? Pide al menos una cosa, hombre.');return}
+  const b=$('#btnGuardar'); b.disabled=true; b.textContent='📨 Enviando…';
+  try{ await Store.save('cartas',YO,d); toast(pick(GUARDADO)); lanzarConfeti(); }
+  catch(e){ console.error(e); toast('⚠️ No se ha podido enviar. Revisa la conexión.'); }
+  b.disabled=false; b.textContent='📮 Echar al buzón';
+};
+$('#btnVerMia').onclick=()=>abrirCarta(YO,{...(CARTAS[YO]||{}),...leerFormulario()});
+
+/* =================== Excusómetro =================== */
+function otro(){const o=FAMILIA.filter(p=>p.id!==YO&&!p.bebe); return pick(o).nombre}
+$('#btnExcusa').onclick=()=>{
+  const ex=[
+    ()=>`No fui yo, fue ${otro()}. Tengo testigos (también ${otro()}).`,
+    ()=>`Mercurio estaba retrógrado y el turrón estaba ahí, mirándome.`,
+    ()=>`Técnicamente me porté bien, solo que nadie lo vio.`,
+    ()=>`Lo hice por el bien de la familia. ${otro()} lo entenderá algún día.`,
+    ()=>`Fue un malentendido. Yo dije "un polvorón", no "la caja entera".`,
+    ()=>`Estaba practicando para ser Rey Mago y me vine arriba.`,
+    ()=>`Mi abogado me recomienda no hacer declaraciones.`,
+    ()=>`Si contáis lo que hizo ${otro()}, lo mío no es nada.`,
+    ()=>`El grupo de WhatsApp de la familia me tiene muy estresado/a.`,
+    ()=>`Lo del mando de la tele fue en defensa propia.`
+  ];
+  const t=$('#fConfesion'); t.value=(t.value?t.value+'\n':'')+pick(ex)(); toast('🎲 Excusa generada. Los Reyes no se la creen, pero queda bonita.');
+};
+
+/* =================== Premios Camello de Oro =================== */
+const PREMIOS = [
+  {id:'carbon',   t:'⚫ Merecedor/a oficial de carbón', d:'Quien más se lo ha ganado este año.', titulo:'Rey/Reina del Carbón'},
+  {id:'roscon',   t:'👑 Porra del haba', d:'¿A quién le tocará el haba y pagará el roscón el año que viene?', titulo:'Pagador/a del Roscón'},
+  {id:'dormilon', t:'😴 Último/a en levantarse el día de Reyes', d:'Los regalos le esperan… y le esperan… y le esperan.', titulo:'Bella Durmiente'},
+  {id:'cara',     t:'💸 La carta más cara', d:'Los Reyes van a tener que pedir un préstamo.', titulo:'Ruina de Oriente'},
+  {id:'mentira',  t:'🤥 Más mentiroso/a en el medidor de bondad', d:'Se ha puesto un 95% con toda la cara.', titulo:'Pinocho Real'},
+  {id:'ansia',    t:'🎁 Abrirá los regalos antes que nadie', d:'Aunque no sean suyos.', titulo:'Ansias Viva'},
+  {id:'sobremesa',t:'🗣️ Rey/Reina de la sobremesa eterna', d:'Empieza el café a las 4 y acaba con la cena.', titulo:'Tertuliano/a Supremo/a'},
+  {id:'calcetin', t:'🧦 Regalará los calcetines más previsibles', d:'O colonia. O un pijama. Ya sabemos quién.', titulo:'Maestro/a del Regalo Útil'},
+  {id:'foto',     t:'📸 Saldrá peor en la foto de grupo', d:'Ojos cerrados garantizados.', titulo:'Parpadeo de Oro'},
+];
+function recuento(cat){
+  const n={}; let total=0;
+  for(const v of Object.values(VOTOS)){ if(v&&v[cat]&&P[v[cat]]){n[v[cat]]=(n[v[cat]]||0)+1; total++} }
+  return {n,total};
+}
+function lider(cat){const {n}=recuento(cat); const e=Object.entries(n).sort((a,b)=>b[1]-a[1]); if(!e.length) return null; if(e[1]&&e[1][1]===e[0][1]) return {empate:true,ids:e.filter(x=>x[1]===e[0][1]).map(x=>x[0])}; return {id:e[0][0],votos:e[0][1]}}
+function pintarPremios(){
+  const mios=VOTOS[YO]||{};
+  const votantes=Object.keys(VOTOS).filter(k=>P[k]&&Object.keys(VOTOS[k]||{}).length).length;
+  // Salón de la fama (líderes provisionales)
+  const lideres=PREMIOS.map(c=>({c,l:lider(c.id)})).filter(x=>x.l&&!x.l.empate);
+  $('#salon').innerHTML = `<div class="ranking"><h3>🏅 Salón de la Fama (provisional) · han votado ${votantes} de ${FAMILIA.length-1}</h3>
+    ${lideres.length?`<div class="salon">${lideres.map(x=>`<div>${AV(x.l.id)}<b>${P[x.l.id].nombre}</b><br>${x.c.titulo}</div>`).join('')}</div>`:'<div style="opacity:.75">Aún no hay ganadores. Votad, cobardes. 🗳️</div>'}</div>`;
+  $('#premios').innerHTML = PREMIOS.map(c=>{
+    const mi=mios[c.id], {n,total}=recuento(c.id), max=Math.max(1,...Object.values(n));
+    const res = mi ? `<div class="res">${FAMILIA.filter(p=>n[p.id]).sort((a,b)=>n[b.id]-n[a.id]).map((p,i)=>
+      `<div class="rk"><span>${i===0?'👑':''}${AV(p.id,'mini')} ${p.nombre}</span><span class="barra-c"><i style="width:${n[p.id]/max*100}%"></i></span><b>${n[p.id]}</b></div>`).join('')}
+      <div style="font-size:12px;opacity:.6;margin-top:4px">${total} voto${total!==1?'s':''}</div></div>`
+      : `<div style="font-size:13px;opacity:.6;margin-top:8px">🔒 Vota para ver cómo va la cosa</div>`;
+    return `<div class="premio"><h4>${c.t}</h4><div class="desc">${c.d}</div>
+      <div class="votos">${FAMILIA.map(p=>`<button data-cat="${c.id}" data-id="${p.id}" class="${mi===p.id?'mio':''}">${AV(p.id,'mini')}${p.nombre}</button>`).join('')}</div>${res}</div>`;
+  }).join('');
+}
+$('#premios').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-cat]'); if(!b||!YO) return;
+  const cat=b.dataset.cat, id=b.dataset.id;
+  try{ await Store.save('votos',YO,{[cat]:id}); }catch(err){ toast('⚠️ No se pudo votar'); return }
+  if(id===YO) toast(pick(['🙃 ¿Votarte a ti mismo/a? Los Reyes lo apuntan…','😂 Autovoto detectado. Respeto la sinceridad.']));
+  else if(P[id].bebe) toast(pick(['👶 ¿En serio, votar a un bebé? Noah te está mirando mal.','👶 Noah no puede defenderse. Qué valiente eres.']));
+  else toast(pick([`🗳️ Voto registrado. ${P[id].nombre} no sabrá que has sido tú (sí lo sabrá).`,`🗳️ Hecho. ${P[id].nombre} ya está preparando la venganza.`,'🗳️ Voto secreto registrado. Más o menos secreto.']));
+});
+
+/* =================== Ticker de noticias =================== */
+function noticias(){
+  const adultos=FAMILIA.filter(p=>!p.bebe), N=()=>pick(adultos).nombre;
+  const l=[
+    ()=>`Los camellos se declaran en huelga tras leer la carta de ${N()}.`,
+    ()=>`Melchor ha pillado a ${N()} comiendo turrón a las 3 de la mañana.`,
+    ()=>`${N()} pide "algo pequeñito" por tercer año consecutivo. Los Reyes no se fían.`,
+    ()=>`Fuentes del Palacio aseguran que ${N()} ya sabe dónde se esconden los regalos.`,
+    ()=>`Noah lidera las encuestas de bondad con un 100%. Sin rival a la vista.`,
+    ()=>`Baltasar pide más sacos de carbón "por lo que pueda pasar" con ${N()}.`,
+    ()=>`Gaspar estudia contratar un abogado tras la carta de ${N()}.`,
+    ()=>`Un paje dimite tras intentar entender la letra de ${N()}.`,
+    ()=>`${N()} niega haber ensayado su cara de sorpresa frente al espejo.`,
+  ];
+  const lc=lider('carbon'); if(lc&&lc.id) l.push(()=>`ÚLTIMA HORA: ${P[lc.id].nombre} lidera la votación de carbón. Se esperan disturbios.`);
+  const lr=lider('roscon'); if(lr&&lr.id) l.push(()=>`Las casas de apuestas dan a ${P[lr.id].nombre} como favorito/a para el haba del roscón.`);
+  return pick(l)();
+}
+function rotarTicker(){const s=$('#ticker'); s.style.opacity=0; setTimeout(()=>{s.textContent=noticias(); s.style.opacity=1},400)}
+rotarTicker(); setInterval(rotarTicker,7000);
+
+function repintar(){
+  pintarPersonas();
+  if(YO&&P[YO]) $('#yoAv').innerHTML=AVin(YO);
+  if(!$('#tabBuzon').classList.contains('oculto')) pintarBuzon();
+  if(!$('#tabPremios').classList.contains('oculto')) pintarPremios();
+}
+
+/* =================== Buzón =================== */
+function pintarBuzon(){
+  // Ranking de carbón
+  const rk=FAMILIA.map(p=>({p,n:carbonRecibido(p.id).length})).sort((a,b)=>b.n-a.n);
+  const max=Math.max(1,...rk.map(r=>r.n));
+  $('#ranking').innerHTML = `<h3>⚫ Ranking oficial de carbón</h3>` + (rk[0].n? rk.filter(r=>r.n).map((r,i)=>
+    `<div class="rk"><span>${i===0?'🏆':''}${AV(r.p.id,'mini')} ${r.p.nombre}</span><span class="barra-c"><i style="width:${r.n/max*100}%"></i></span><b>${r.n} saco${r.n>1?'s':''}</b></div>`).join('')
+    : '<div style="opacity:.75">De momento nadie se ha chivado. Sospechoso… 🤔</div>');
+
+  $('#cartas').innerHTML = FAMILIA.map((p,i)=>{
+    const c=CARTAS[p.id];
+    if(!c?.deseos?.length) return `<div class="carta vacia"><div class="cab">${AV(p.id)}<b>${p.nombre}</b></div>
+      <p style="opacity:.8">${pick(['Todavía no ha escrito. Los Reyes toman nota. 📝','Carta en paradero desconocido. 🕵️','Dice que "mañana la escribe". Ya…'])}</p></div>`;
+    const r=bondadReal(p.id,c), [cls,txt]=sello(r.v), car=carbonRecibido(p.id).length;
+    const rot=((hash(p.id)%5)-2)*.8;
+    return `<div class="carta" data-id="${p.id}" style="--rot:${rot}deg">
+      <span class="sello ${cls}">${txt}</span>
+      <div class="cab">${AV(p.id)}<b>${p.nombre}</b></div>
+      <ul>${c.deseos.slice(0,4).map(d=>`<li>${esc(d.texto)}</li>`).join('')}${c.deseos.length>4?`<li>…y ${c.deseos.length-4} más 😳</li>`:''}</ul>
+      <div class="medidor">Bondad declarada: <b>${c.bondad??'?'}%</b><div class="m"><i style="width:${c.bondad}%;background:#9bbf7a"></i></div>
+      Según los Reyes: <b>${r.v}%</b><div class="m"><i style="width:${r.v}%;background:${cls==='si'?'#2e7d4f':cls==='rev'?'#d99a1c':'#b3261e'}"></i></div></div>
+      ${car?`<span class="chip">⚫ ${car} saco${car>1?'s':''} de carbón</span>`:''}
+      ${(c.pullas||[]).length?`<span class="chip">💬 ${c.pullas.length} pulla${c.pullas.length>1?'s':''}</span>`:''}
+    </div>`;
+  }).join('');
+}
+$('#cartas').addEventListener('click',e=>{const c=e.target.closest('.carta[data-id]'); if(c) abrirCarta(c.dataset.id)});
+
+/* =================== Carta completa (modal) =================== */
+let abierta=null;
+function abrirCarta(id,c=CARTAS[id]){
+  const p=P[id]; c=c||{}; abierta=id;
+  const r=bondadReal(id,c), [cls,txt]=sello(r.v);
+  const ver=VEREDICTOS[cls][hash(id+(c.actualizada||''))%3];
+  const car=carbonRecibido(id);
+  const pullas=c.pullas||[];
+  $('#modalCont').innerHTML=`
+    <span class="sello ${cls}" style="top:18px;right:48px">${txt}</span>
+    <h3>${AV(p.id,'mini')} Carta de ${esc(p.nombre)}</h3>
+    <p class="mano">Queridos Reyes Magos <small style="font-family:Nunito;font-size:13px;opacity:.7">(${esc(c.rey||'a los tres')})</small>:</p>
+    <p class="mano">Este año me he portado un <b>${c.bondad??'?'}%</b> de bien. ${esc(textoBondad(c.bondad??50))}</p>
+    ${c.confesion?`<p class="mano">${esc(c.confesion)}</p>`:''}
+    <p class="mano">Por eso os pido:</p>
+    <ul class="mano">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)} <small style="font-family:Nunito;font-size:12px;opacity:.6">(${esc(d.antojo||'')})</small></li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
+    ${(c.carbon||[]).length?`<p class="mano">Y por cierto, para estos traed carbón:</p><ul class="mano">${c.carbon.map(k=>`<li>${P[k.para]?AV(k.para,'mini'):''} ${esc(P[k.para]?.nombre||'?')}${k.motivo?` — ${esc(k.motivo)}`:''}${P[k.para]?.bebe?' <small style="font-family:Nunito;font-size:12px;color:#b3261e">(rebotado: carbón para ti 😂)</small>':''}</li>`).join('')}</ul>`:''}
+    ${c.posdata?`<p class="mano">P.D.: ${esc(c.posdata)}</p>`:''}
+    <p class="mano firma">Firmado: ${esc(p.nombre)} ${AV(p.id,'mini')}</p>
+    <div class="veredicto"><b>📜 Veredicto de los Reyes:</b> ${ver}<br>
+      Bondad declarada ${c.bondad??'?'}% → <b>real ${r.v}%</b>. <i>${esc(r.nota)}</i>
+      ${car.length?`<br>⚫ Carbón recibido: ${car.map(k=>`${P[k.de]?.nombre}${k.rebote?' (le ha rebotado)':''}${k.motivo?` dice "${esc(k.motivo)}"`:''}`).join('; ')}`:''}
+    </div>
+    <div class="pullas no-print">
+      <b>💬 Pullas de la familia</b>
+      <div id="listaPullas">${pullas.map(x=>`<div class="pulla"><b>${P[x.de]?AV(x.de,'mini'):''} ${esc(P[x.de]?.nombre||'?')}:</b> ${esc(x.texto)}</div>`).join('')||'<div style="opacity:.6;font-size:14px">Nadie ha opinado aún…</div>'}</div>
+      ${YO && CARTAS[id]?`
+      <div style="margin-top:8px">${PULLAS_RAPIDAS.map(t=>`<button class="btn btn-mini pr" style="background:#6b3f0f;margin:3px">${t}</button>`).join('')}</div>
+      <div class="fila" style="margin-top:8px"><input type="text" id="nuevaPulla" maxlength="200" placeholder="Escribe una pulla…"><button class="btn btn-mini" style="flex:0 0 auto;background:#6b3f0f" id="btnPulla">Enviar</button></div>`:''}
+    </div>
+    <div class="acciones no-print"><button class="btn btn-oro" onclick="window.print()">🖨️ Imprimir para dejar en los zapatos</button></div>`;
+  $('#modal').classList.add('on');
+  document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>enviarPulla(b.textContent));
+  const bp=$('#btnPulla'); if(bp) bp.onclick=()=>enviarPulla($('#nuevaPulla').value);
+}
+async function enviarPulla(texto){
+  texto=(texto||'').trim().slice(0,200); if(!texto||!abierta) return;
+  try{ await Store.push('cartas',abierta,'pullas',{de:YO,texto,t:Date.now()}); toast('💬 Pulla enviada. Ya no hay vuelta atrás.'); }
+  catch(e){ toast('⚠️ No se pudo enviar la pulla'); }
+}
+$('#cerrarModal').onclick=()=>{$('#modal').classList.remove('on'); abierta=null};
+$('#modal').onclick=e=>{if(e.target.id==='modal'){$('#modal').classList.remove('on'); abierta=null}};
+
+/* =================== Nieve y confeti =================== */
+const cv=$('#nieve'), cx=cv.getContext('2d'); let copos=[], confeti=[];
+function tam(){cv.width=innerWidth; cv.height=innerHeight}
+addEventListener('resize',tam); tam();
+for(let i=0;i<70;i++) copos.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.5+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2});
+function lanzarConfeti(){
+  const cols=['#f2c14e','#ffffff','#b3261e','#2e7d4f','#7fb3ff'];
+  for(let i=0;i<120;i++) confeti.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,c:pick(cols),s:Math.random()*6+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,vida:140});
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  cx.fillStyle='rgba(255,255,255,.8)';
+  for(const c of copos){c.y+=c.v;c.o+=.01;c.x+=Math.sin(c.o)*.4; if(c.y>cv.height){c.y=-5;c.x=Math.random()*cv.width}
+    cx.beginPath();cx.arc(c.x,c.y,c.r,0,7);cx.fill()}
+  confeti=confeti.filter(p=>p.vida-->0);
+  for(const p of confeti){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  requestAnimationFrame(loop);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
+
+/* =================== Arranque =================== */
+async function arrancar(){
+  cuentaAtras();
+  if(FIREBASE_CONFIG){
+    try{ await FireStore.init(); Store=FireStore; }
+    catch(e){ console.error(e); Store=DemoStore; toast('⚠️ No conecto con Firebase: modo prueba'); $('#avisoDemo').classList.remove('oculto'); }
+  } else $('#avisoDemo').classList.remove('oculto');
+  await Store.init();
+  cargarFotos();
+  Store.subscribe('votos',d=>{VOTOS=d||{}; if(!$('#tabPremios').classList.contains('oculto')) pintarPremios()});
+  let primera=true;
+  Store.subscribe('cartas',d=>{
+    CARTAS=d||{};
+    pintarPersonas();
+    if(!$('#tabBuzon').classList.contains('oculto')) pintarBuzon();
+    if(abierta && $('#modal').classList.contains('on') && CARTAS[abierta]) abrirCarta(abierta);
+    if(primera){primera=false; if(YO && P[YO]) entrar();}
+  });
+}
+arrancar();
+</script>
+</body>
+</html>
