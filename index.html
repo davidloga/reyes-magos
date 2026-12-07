@@ -338,6 +338,13 @@ h1{font-size:clamp(34px,10vw,54px);line-height:1;color:#ffd23f;-webkit-text-stro
 .dnd{font-family:'Nunito',sans-serif;font-size:15px;color:var(--corteza);font-weight:700}
 a.dnd{color:#0b62c4;text-decoration:underline;word-break:break-all}
 .deseos-lista li{margin-bottom:6px}
+.foto-btn{background:#fff1d6;border:2px dashed var(--corteza);color:var(--choco);border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;width:100%}
+.foto-btn span{font-weight:400;opacity:.7}
+.foto-prev{display:flex;align-items:center;gap:12px}
+.foto-prev img{width:110px;height:110px;object-fit:cover;border-radius:12px;border:3px solid var(--choco);box-shadow:3px 3px 0 var(--choco)}
+.foto-quitar{background:transparent;border:0;color:var(--cereza);font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.foto-cargando{font-size:16px;font-weight:700}
+.foto-regalo{display:block;max-width:100%;max-height:320px;margin:8px 0 4px;border-radius:12px;border:3px solid var(--choco);box-shadow:4px 4px 0 var(--choco)}
 .modal{background:rgba(74,42,18,.6)}
 
 @media print{
@@ -706,10 +713,50 @@ function filaDeseo(d={}){
   const n=$('#listaDeseos').children.length+1;
   div.innerHTML=`<div class="deseo-cab"><b>🎁 Regalo ${n}</b><button class="x" title="Quitar" aria-label="Quitar regalo">✕ quitar</button></div>
     <input type="text" class="que" maxlength="140" placeholder="¿Qué quieres? Ej: ${esc(EJEMPLO[YO]||'unas zapatillas Nike')}" value="${esc(d.texto||'')}">
-    <input type="text" class="donde" maxlength="300" placeholder="¿Dónde? Tienda o enlace (Amazon, Zara…)" value="${esc(d.donde||'')}">`;
+    <input type="text" class="donde" maxlength="300" placeholder="¿Dónde? Tienda o enlace (Amazon, Zara…)" value="${esc(d.donde||'')}">
+    <div class="foto-zona"></div>
+    <input type="file" accept="image/*" class="foto-input" hidden>`;
   div.querySelector('.x').onclick=()=>div.remove();
+  div._foto = d.foto || '';
+  pintarFoto(div);
+  div.querySelector('.foto-input').onchange=async e=>{
+    const f=e.target.files && e.target.files[0]; e.target.value=''; if(!f) return;
+    const z=div.querySelector('.foto-zona'); z.innerHTML='<span class="foto-cargando">📷 Preparando la foto…</span>';
+    try{ div._foto = await comprimirFoto(f, 640, .68); toast('📸 Foto añadida. Los Reyes ya saben cuál es.'); }
+    catch(err){ console.error(err); toast('⚠️ No se ha podido usar esa foto. Prueba con otra.'); }
+    pintarFoto(div);
+  };
   $('#listaDeseos').appendChild(div);
   return div;
+}
+function pintarFoto(div){
+  const z=div.querySelector('.foto-zona');
+  if(div._foto){
+    z.innerHTML=`<div class="foto-prev"><img src="${div._foto}" alt="Foto del regalo"><button class="foto-quitar" type="button">✕ quitar foto</button></div>`;
+    z.querySelector('.foto-quitar').onclick=()=>{div._foto=''; pintarFoto(div)};
+  } else {
+    z.innerHTML=`<button class="foto-btn" type="button">📷 Añadir foto <span>(si quieres)</span></button>`;
+    z.querySelector('.foto-btn').onclick=()=>div.querySelector('.foto-input').click();
+  }
+}
+function comprimirFoto(file, max, q){
+  return new Promise((ok,ko)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const k=Math.min(1, max/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas'); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+      const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg',q));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url); ko(new Error('imagen'))};
+    img.src=url;
+  });
+}
+function recomprimir(dataUrl, max, q){
+  return new Promise(ok=>{const img=new Image(); img.onload=()=>{
+    const k=Math.min(1,max/Math.max(img.width,img.height)); const c=document.createElement('canvas');
+    c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    ok(c.toDataURL('image/jpeg',q))}; img.onerror=()=>ok(dataUrl); img.src=dataUrl});
 }
 function filaCarbon(k){
   const div=document.createElement('div'); div.className='fila carbon'; div.dataset.para=k.para;
@@ -758,7 +805,7 @@ function leerFormulario(){
     bondad:+$('#fBondad').value,
     confesion:$('#fConfesion').value.trim().slice(0,800),
     posdata:prev.posdata||'',
-    deseos:[...document.querySelectorAll('#listaDeseos .deseo')].map(f=>({texto:f.querySelector('.que').value.trim(),donde:f.querySelector('.donde').value.trim()})).filter(d=>d.texto).slice(0,20),
+    deseos:[...document.querySelectorAll('#listaDeseos .deseo')].map(f=>{const o={texto:f.querySelector('.que').value.trim(),donde:f.querySelector('.donde').value.trim()}; if(f._foto) o.foto=f._foto; return o}).filter(d=>d.texto).slice(0,20),
     carbon:[...document.querySelectorAll('#listaCarbon .carbon')].map(f=>({para:f.dataset.para,motivo:f.querySelector('input').value.trim()})).slice(0,10),
     actualizada:Date.now()
   };
@@ -766,6 +813,12 @@ function leerFormulario(){
 $('#btnGuardar').onclick=async()=>{
   const d=leerFormulario();
   if(!d.deseos.length){toast('🤨 ¿Una carta sin deseos? Pide al menos una cosa, hombre.');return}
+  const tam=()=>JSON.stringify({...CARTAS[YO],...d}).length;
+  for(const [mx,q] of [[480,.6],[360,.55],[260,.5]]){
+    if(tam()<900000) break;
+    for(const x of d.deseos) if(x.foto) x.foto=await recomprimir(x.foto,mx,q);
+  }
+  if(tam()>=900000){toast('📷 Demasiadas fotos para una carta. Quita alguna y vuelve a enviarla.');return}
   const b=$('#btnGuardar'); b.disabled=true; b.textContent='📨 Enviando…';
   try{ await Store.save('cartas',YO,d); toast(mensajeEnvio(d)); lanzarConfeti(); setTimeout(()=>ir('inicio'),900); }
   catch(e){ console.error(e); toast('⚠️ No se ha podido enviar. Revisa la conexión.'); }
@@ -955,7 +1008,7 @@ function pintarBuzon(){
     return `<div class="carta" data-id="${p.id}" style="--rot:${rot}deg">
       <span class="sello ${cls}">${txt}</span>
       <div class="cab">${AV(p.id)}<b>${p.nombre}</b></div>
-      <ul>${c.deseos.slice(0,4).map(d=>`<li>${esc(d.texto)}${d.donde?' <small class="dnd">📍</small>':''}</li>`).join('')}${c.deseos.length>4?`<li>…y ${c.deseos.length-4} más 😳</li>`:''}</ul>
+      <ul>${c.deseos.slice(0,4).map(d=>`<li>${esc(d.texto)}${d.donde?' <small class="dnd">📍</small>':''}${d.foto?' <small class="dnd">📷</small>':''}</li>`).join('')}${c.deseos.length>4?`<li>…y ${c.deseos.length-4} más 😳</li>`:''}</ul>
       <div class="leer">👉 Toca para leerla entera</div>
       ${car?`<span class="chip">⚫ ${car} saco${car>1?'s':''} de carbón</span>`:''}
       ${(c.pullas||[]).length?`<span class="chip">💬 ${c.pullas.length} pulla${c.pullas.length>1?'s':''}</span>`:''}
@@ -980,7 +1033,7 @@ function abrirCarta(id,c=CARTAS[id]){
     <p class="mano">Soy ${esc(p.nombre)} y me he portado <b>${esc(fraseBondad(c.bondad??50))}</b>.</p>
     ${c.confesion?`<p class="mano">${esc(c.confesion)}</p>`:''}
     <p class="mano">Mi lista de deseos:</p>
-    <ul class="mano deseos-lista">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)}${dondeHTML(d.donde)}</li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
+    <ul class="mano deseos-lista">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)}${dondeHTML(d.donde)}${d.foto&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.foto)?`<img class="foto-regalo" src="${d.foto}" alt="Foto: ${esc(d.texto)}">`:''}</li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
     ${(c.carbon||[]).length?`<p class="mano">Y por cierto, para estos traed carbón:</p><ul class="mano">${c.carbon.map(k=>`<li>${P[k.para]?AV(k.para,'mini'):''} ${esc(P[k.para]?.nombre||'?')}${k.motivo?` — ${esc(k.motivo)}`:''}${P[k.para]?.bebe?' <small style="font-family:Nunito;font-size:12px;color:#b3261e">(rebotado: carbón para ti 😂)</small>':''}</li>`).join('')}</ul>`:''}
     ${c.posdata?`<p class="mano">P.D.: ${esc(c.posdata)}</p>`:''}
     <p class="mano firma">Firmado: ${esc(p.nombre)} ${AV(p.id,'mini')}</p>
@@ -1013,7 +1066,7 @@ function textoWhatsApp(id,c){
   const l=[`Hola sus Majestades 👑🐫✨`,``,`Soy ${p.nombre} y me he portado ${fraseBondad(c.bondad??50)}.`];
   if(c.confesion) l.push('',c.confesion);
   l.push('','Mi lista de deseos 🎁:');
-  (c.deseos||[]).forEach(d=>l.push(`• ${d.texto}${d.donde?` (${d.donde})`:''}`));
+  (c.deseos||[]).forEach(d=>l.push(`• ${d.texto}${d.donde?` (${d.donde})`:''}${d.foto?' 📷 (foto en la app)':''}`));
   l.push('',`Escrita en el buzón de la familia: ${location.href.split('#')[0]}`);
   return l.join('\n');
 }
