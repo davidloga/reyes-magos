@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f1cf8f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Luckiest+Guy&family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <script>
   /* ===== CONFIGURACIÓN: pega aquí la config de Firebase (ver README) ===== */
   // Si lo dejas en null, la app funciona en "modo prueba" (solo guarda en este dispositivo).
@@ -271,6 +271,36 @@ h1{color:var(--cereza);text-shadow:0 2px 0 #fff,0 4px 0 rgba(120,50,10,.25)}
 .saludo p{color:var(--choco);font-weight:700}
 footer{color:var(--choco);opacity:.7}
 #toast{background:var(--cereza);color:#fff}
+/* ===== Toque macarra ===== */
+h1,.quien h2,.seccion h2,.saludo h2,.opcion b,.perg h3,.ranking h3,.premio h4{font-family:'Luckiest Guy','Nunito',sans-serif;letter-spacing:.5px;font-weight:400}
+h1{font-size:clamp(34px,10vw,54px);line-height:1;color:#ffd23f;-webkit-text-stroke:2px var(--choco);text-shadow:4px 4px 0 var(--cereza),7px 7px 0 var(--choco);transform:rotate(-3deg);margin:10px 0 14px}
+.sub{display:inline-block;background:var(--choco);color:#ffd23f;padding:4px 12px;border-radius:8px;transform:rotate(1.5deg);font-size:15px}
+.quien h2,.seccion h2,.saludo h2{font-size:30px;color:var(--cereza);-webkit-text-stroke:1px var(--choco);text-shadow:3px 3px 0 #ffd23f}
+.saludo h2{transform:rotate(-2deg)}
+.persona,.opcion,.premio,.ranking,.cuenta,.ticker,.volver,.carta{border:3px solid var(--choco)!important;box-shadow:5px 5px 0 var(--choco)!important}
+.persona:nth-child(odd){transform:rotate(-1.5deg)} .persona:nth-child(even){transform:rotate(1.5deg)}
+.persona:active,.opcion:active{transform:translate(3px,3px)!important;box-shadow:2px 2px 0 var(--choco)!important}
+.opcion:nth-child(1){transform:rotate(-1deg)} .opcion:nth-child(3){transform:rotate(1deg)}
+.opcion b{font-size:28px;color:var(--cereza)}
+.btn-oro{border:3px solid var(--choco);box-shadow:5px 5px 0 var(--choco);font-family:'Luckiest Guy','Nunito',sans-serif;font-weight:400;letter-spacing:1px}
+.btn-grande{font-size:28px}
+.btn-sec,.btn-mini,.btn-rojo{border:2px solid var(--choco);box-shadow:3px 3px 0 var(--choco)}
+.perg h3{font-size:24px;color:var(--cereza)}
+.lema{text-align:center;font-weight:800;background:#ffd23f;border:3px solid var(--choco);border-radius:14px;padding:10px 12px;box-shadow:4px 4px 0 var(--choco);transform:rotate(-1deg);margin:14px 4px}
+.ticker{background:#ffd23f;border-style:solid!important}
+.ticker b{color:var(--cereza)}
+.sello{border-width:4px}
+/* Volver bien visible y siempre a mano */
+.volver{position:sticky;top:8px;z-index:20;display:block;width:100%;background:var(--cereza)!important;color:#fff!important;font-family:'Luckiest Guy','Nunito',sans-serif;font-weight:400;font-size:24px;letter-spacing:1px;padding:14px;margin:4px 0 16px}
+/* Regalos con tienda/enlace */
+.deseo{background:rgba(255,255,255,.55);border:2px dashed #c9a26a;border-radius:14px;padding:10px;margin-bottom:12px}
+.deseo-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.deseo-cab .x{background:transparent;border:0;color:var(--cereza);font:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:6px}
+.deseo input{margin-bottom:8px}
+.deseo input.donde{font-size:17px!important}
+.dnd{font-family:'Nunito',sans-serif;font-size:15px;color:var(--corteza);font-weight:700}
+a.dnd{color:#0b62c4;text-decoration:underline;word-break:break-all}
+.deseos-lista li{margin-bottom:6px}
 .modal{background:rgba(74,42,18,.6)}
 
 @media print{
@@ -286,8 +316,8 @@ footer{color:var(--choco);opacity:.7}
 <div class="wrap">
   <header>
     <div class="estrella">⭐</div>
-    <h1>Carta a los Reyes Magos</h1>
-    <p class="sub">Buzón oficial de la familia · Navidad 2026</p>
+    <h1>Carta a los<br>Reyes Magos</h1>
+    <p class="sub">El buzón más macarra de Oriente · Navidad 2026</p>
     <div class="cuenta" id="cuenta"></div>
     <div class="camellos"><span>🐪👑 🐪👑 🐪👑 &nbsp;&nbsp;🎁🎁</span></div>
   </header>
@@ -299,7 +329,7 @@ footer{color:var(--choco);opacity:.7}
   <!-- Pantalla: ¿quién eres? -->
   <section id="pQuien" class="quien">
     <h2>¿Quién eres?</h2>
-    <p style="text-align:center;opacity:.8;margin-top:-6px">Elige tu nombre. Sin trampas: Melchor lo está viendo todo 👀</p>
+    <p style="text-align:center;opacity:.8;margin-top:-6px">Toca tu foto. Sin trampas, que Melchor lo está viendo todo 👀</p>
     <div class="grid-p" id="gridPersonas"></div>
   </section>
 
@@ -320,53 +350,54 @@ footer{color:var(--choco);opacity:.7}
     <div id="vInicio">
       <div class="saludo">
         <span class="av grande" id="yoAv"></span>
-        <h2>¡Hola, <span id="yoNm"></span>!</h2>
+        <h2>¡Ey, <span id="yoNm"></span>! 😎</h2>
         <p id="estadoCarta"></p>
       </div>
+      <p class="lema">⏳ Cuanto más tiempo tengan los Reyes 🐫👑, más fácil será que los sueños se cumplan ✨</p>
       <div class="menu">
-        <button class="opcion" data-ir="mia"><span class="ic">✍️</span><span><b>Mi carta</b><small>Escribe lo que les pides a los Reyes</small></span></button>
-        <button class="opcion" data-ir="buzon"><span class="ic">📮</span><span><b>Cartas de todos</b><small>Lee las cartas de la familia y deja pullas</small></span></button>
-        <button class="opcion" data-ir="premios"><span class="ic">🏆</span><span><b>Votaciones</b><small>Los Premios Camello de Oro</small></span></button>
+        <button class="opcion" data-ir="mia"><span class="ic">✍️</span><span><b>Mi carta</b><small>Pídeles lo que te dé la gana</small></span></button>
+        <button class="opcion" data-ir="buzon"><span class="ic">📮</span><span><b>Cartas de todos</b><small>Cotillea las cartas y suelta pullas</small></span></button>
+        <button class="opcion" data-ir="premios"><span class="ic">🏆</span><span><b>Votaciones</b><small>Premios Camello de Oro: aquí se moja todo el mundo</small></span></button>
       </div>
       <p style="text-align:center"><button class="btn btn-link" id="btnCambiar">No soy yo, cambiar de persona</button></p>
     </div>
 
     <!-- Mi carta -->
     <div id="tabMia" class="oculto">
-      <button class="btn volver">⬅ Volver al inicio</button>
+      <button class="btn volver">⬅ VOLVER AL INICIO</button>
       <div class="perg" id="formCarta">
-        <h3 id="tituloForm">Queridos Reyes Magos:</h3>
+        <h3 id="tituloForm">Hola, sus Majestades:</h3>
 
         <div class="paso">
-          <label><span class="num">1</span> ¿Cómo te has portado este año?</label>
+          <label><span class="num">1</span> Soy <span id="soyNombre"></span> y me he portado…</label>
           <div class="opc-bondad" id="opcBondad"></div>
           <input type="hidden" id="fBondad" value="75">
           <div class="bondad-txt" id="fBondadTxt"></div>
         </div>
 
         <div class="paso">
-          <label><span class="num">2</span> ¿Qué les pides? 🎁</label>
-          <p class="ayuda">Un regalo en cada casilla. 🎤 Truco: pulsa el micrófono del teclado y dícelo en voz alta.</p>
+          <label><span class="num">2</span> Mi lista de deseos 🎁</label>
+          <p class="ayuda">Pon varias opciones, alguna caerá… o no, jaja. Y di dónde se compra, que los Reyes no son adivinos.</p>
           <div id="listaDeseos"></div>
-          <button class="btn btn-sec" id="addDeseo">➕ Añadir otro regalo</button>
+          <button class="btn btn-sec" id="addDeseo">➕ Otro regalo</button>
         </div>
 
         <div class="paso">
-          <label><span class="num">3</span> ¿Quieres chivarte de alguien? ⚫ <span class="ayuda">(si quieres)</span></label>
-          <p class="ayuda">Toca la cara de quien se merece carbón.</p>
+          <label><span class="num">3</span> ¿Te chivas de alguien? ⚫ <span class="ayuda">(si quieres)</span></label>
+          <p class="ayuda">Toca la cara de quien se merece carbón. Sin miedo.</p>
           <div class="caras" id="carasCarbon"></div>
           <div id="listaCarbon"></div>
         </div>
 
         <div class="paso">
-          <label><span class="num">4</span> ¿Algo que confesar? <span class="ayuda">(si quieres)</span></label>
+          <label><span class="num">4</span> ¿Algo que confesar? 🤐 <span class="ayuda">(si quieres)</span></label>
           <textarea id="fConfesion" placeholder="Reconozco que…"></textarea>
-          <button class="btn btn-sec excusa" id="btnExcusa">🎲 Invéntame una excusa</button>
+          <button class="btn btn-sec excusa" id="btnExcusa">🎲 Sácame una excusa</button>
         </div>
 
         <p class="firma mano" id="firma"></p>
 
-        <button class="btn btn-oro btn-grande" id="btnGuardar">📮 Enviar carta a los Reyes</button>
+        <button class="btn btn-oro btn-grande" id="btnGuardar">📮 ¡ENVIAR CARTA!</button>
         <div class="acciones">
           <button class="btn btn-mini" id="btnVerMia" style="background:#6b3f0f">👁️ Ver cómo queda</button>
           <button class="btn btn-mini btn-rojo" id="btnBorrar">🗑️ Borrar mi carta</button>
@@ -376,7 +407,7 @@ footer{color:var(--choco);opacity:.7}
 
     <!-- Premios -->
     <div id="tabPremios" class="oculto seccion">
-      <button class="btn volver">⬅ Volver al inicio</button>
+      <button class="btn volver">⬅ VOLVER AL INICIO</button>
       <h2>🐪 Premios Camello de Oro 2026</h2>
       <p style="text-align:center;opacity:.8;margin-top:-8px">Vota en cada categoría. Los resultados se ven cuando votas. El voto es secreto… más o menos.</p>
       <div id="salon"></div>
@@ -385,7 +416,7 @@ footer{color:var(--choco);opacity:.7}
 
     <!-- Buzón -->
     <div id="tabBuzon" class="oculto seccion">
-      <button class="btn volver">⬅ Volver al inicio</button>
+      <button class="btn volver">⬅ VOLVER AL INICIO</button>
       <h2>📮 Cartas de todos</h2>
       <p style="text-align:center;opacity:.8;margin-top:-8px">Toca una carta para leerla entera.</p>
       <div class="ranking" id="ranking"></div>
@@ -472,21 +503,21 @@ let CARTAS = {};
 
 /* =================== Textos graciosos =================== */
 function textoBondad(v){
-  if(v>=98) return '😇 Un santo. Literalmente. (Nadie se lo cree)';
+  if(v>=98) return '😇 Un santo. Literalmente. (No se lo cree ni tu madre)';
   if(v>=85) return '🙂 Muy bien… salvo aquel día que todos sabemos';
-  if(v>=70) return '😏 Bien, con algún "incidente" sin importancia';
-  if(v>=50) return '😬 Regular, tirando a "ya veremos"';
+  if(v>=70) return '😎 Bien, con algún "incidente" sin importancia';
+  if(v>=50) return '😬 Regulinchi, tirando a "ya veremos"';
   if(v>=30) return '🙈 Mejor no entrar en detalles';
   if(v>=10) return '😈 Los camellos se niegan a parar en mi casa';
   return '⚫ Tengo el carbón ya reservado y lo sé';
 }
 const GUARDADO = [
-  '📮 ¡Carta enviada! Un paje la está leyendo… y se está riendo.',
-  '🐪 Recibida. Los camellos han puesto cara rara, pero recibida.',
-  '👑 Melchor dice que "lo estudiará". Mala señal.',
-  '✨ Enviada. Baltasar ha subrayado varias cosas en rojo.',
-  '📜 Carta archivada en el expediente "Casos dudosos".',
-  '🎁 Gaspar ha dicho "este año sí". No te lo creas mucho.'
+  '📮 Carta enviada, máquina. Los camellos ya van de camino 🐪💨',
+  '👑 Melchor dice que "ya si eso lo mira". Mala señal.',
+  '🔥 Enviada. Baltasar ha flipado con la lista.',
+  '😎 Recibida. Gaspar dice que tienes más morro que un camello.',
+  '📜 Carta archivada en el expediente "A ver qué se puede hacer".',
+  '💸 Enviada. Los Reyes acaban de pedir un préstamo.'
 ];
 const VEREDICTOS = {
   si:  ['Los Reyes aprueban la carta. Increíble pero cierto.','Aprobado por los tres Reyes (Gaspar dudó un poco).','Expediente limpio. Sospechosamente limpio.'],
@@ -600,14 +631,16 @@ document.querySelectorAll('.volver').forEach(b=>b.onclick=()=>ir('inicio'));
 function pintarInicio(){
   if(!YO||!P[YO]) return;
   $('#yoAv').innerHTML=AVin(YO,true); $('#yoNm').textContent=P[YO].nombre;
-  $('#estadoCarta').innerHTML = CARTAS[YO]?.deseos?.length ? '✅ Tu carta ya está en el buzón.' : '✍️ Todavía no has escrito tu carta.';
+  $('#estadoCarta').innerHTML = CARTAS[YO]?.deseos?.length ? '✅ Tu carta ya está en el buzón, máquina.' : '✍️ Aún no has escrito tu carta. ¿A qué esperas?';
 }
 
 /* =================== Formulario =================== */
 function filaDeseo(d={}){
-  const div=document.createElement('div'); div.className='fila deseo';
-  div.innerHTML=`<input type="text" maxlength="120" placeholder="Por ejemplo: una freidora de aire" value="${esc(d.texto||'')}">
-    <button class="x" title="Quitar" aria-label="Quitar regalo">✕</button>`;
+  const div=document.createElement('div'); div.className='deseo';
+  const n=$('#listaDeseos').children.length+1;
+  div.innerHTML=`<div class="deseo-cab"><b>🎁 Regalo ${n}</b><button class="x" title="Quitar" aria-label="Quitar regalo">✕ quitar</button></div>
+    <input type="text" class="que" maxlength="140" placeholder="¿Qué quieres? Ej: unas zapatillas Nike" value="${esc(d.texto||'')}">
+    <input type="text" class="donde" maxlength="300" placeholder="¿Dónde? Tienda o enlace (Amazon, Zara…)" value="${esc(d.donde||'')}">`;
   div.querySelector('.x').onclick=()=>div.remove();
   $('#listaDeseos').appendChild(div);
   return div;
@@ -630,7 +663,8 @@ $('#carasCarbon').addEventListener('click',e=>{
   b.classList.add('sel'); filaCarbon({para:id});
   if(P[id].bebe) toast('👶 ¿Carbón para un bebé? Los Reyes te lo van a devolver a ti…');
 });
-const OPC_BONDAD=[[95,'😇 Como un santo'],[75,'🙂 Bastante bien'],[50,'😬 Regular, la verdad'],[15,'😈 Fatal, lo reconozco']];
+const OPC_BONDAD=[[95,'😇 Como un santo, de verdad de la buena'],[75,'😎 Bastante bien, no me quejo'],[50,'😬 Regulinchi'],[15,'😈 Fatal, pa qué mentir']];
+function fraseBondad(v){const o=[[100,'como un angelito (soy un bebé)'],[95,'como un santo, de verdad de la buena'],[75,'bastante bien, no me quejo'],[50,'regulinchi'],[15,'fatal, pa qué mentir']].find(x=>x[0]==v); return o?o[1]:`un ${v}% de bien`}
 function pintarBondad(v){
   const opc = P[YO]?.bebe ? [[100,'👶 Soy un bebé: un angelito'],...OPC_BONDAD] : OPC_BONDAD;
   $('#opcBondad').innerHTML=opc.map(([n,t])=>`<button data-v="${n}" class="${n==v?'sel':''}">${t}</button>`).join('');
@@ -638,7 +672,7 @@ function pintarBondad(v){
   $('#fBondadTxt').textContent=textoBondad(+v);
 }
 $('#opcBondad').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) pintarBondad(+b.dataset.v)});
-$('#addDeseo').onclick=()=>{filaDeseo().querySelector('input').focus(); const n=$('#listaDeseos').children.length; if(n===7) toast('📜 Ojo, que la lista ya es larga. Los camellos tienen un límite de carga.')};
+$('#addDeseo').onclick=()=>{filaDeseo().querySelector('.que').focus(); const n=$('#listaDeseos').children.length; if(n===7) toast('📜 Ojo, que la lista ya es larga. Los camellos tienen un límite de carga.')};
 
 function cargarFormulario(){
   const p=P[YO], c=CARTAS[YO]||{};
@@ -647,7 +681,8 @@ function cargarFormulario(){
   $('#fConfesion').value = c.confesion||'';
   $('#listaDeseos').innerHTML=''; (c.deseos?.length?c.deseos:[{},{}]).forEach(d=>filaDeseo(d));
   pintarCarasCarbon(c.carbon||[]);
-  $('#firma').textContent = `Con cariño (y algo de interés), ${p.nombre} ${p.av}`;
+  $('#firma').textContent = `Con cariño (y mucho morro), ${p.nombre} ${p.av}`;
+  $('#soyNombre').textContent = p.nombre;
 }
 function leerFormulario(){
   const prev=CARTAS[YO]||{};
@@ -657,7 +692,7 @@ function leerFormulario(){
     bondad:+$('#fBondad').value,
     confesion:$('#fConfesion').value.trim().slice(0,800),
     posdata:prev.posdata||'',
-    deseos:[...document.querySelectorAll('.deseo')].map(f=>({texto:f.querySelector('input').value.trim()})).filter(d=>d.texto).slice(0,20),
+    deseos:[...document.querySelectorAll('#listaDeseos .deseo')].map(f=>({texto:f.querySelector('.que').value.trim(),donde:f.querySelector('.donde').value.trim()})).filter(d=>d.texto).slice(0,20),
     carbon:[...document.querySelectorAll('#listaCarbon .carbon')].map(f=>({para:f.dataset.para,motivo:f.querySelector('input').value.trim()})).slice(0,10),
     actualizada:Date.now()
   };
@@ -668,7 +703,7 @@ $('#btnGuardar').onclick=async()=>{
   const b=$('#btnGuardar'); b.disabled=true; b.textContent='📨 Enviando…';
   try{ await Store.save('cartas',YO,d); toast(pick(GUARDADO)); lanzarConfeti(); setTimeout(()=>ir('inicio'),900); }
   catch(e){ console.error(e); toast('⚠️ No se ha podido enviar. Revisa la conexión.'); }
-  b.disabled=false; b.textContent='📮 Enviar carta a los Reyes';
+  b.disabled=false; b.textContent='📮 ¡ENVIAR CARTA!';
 };
 $('#btnBorrar').onclick=async()=>{
   if(!CARTAS[YO]){toast('🤷 No tienes ninguna carta en el buzón todavía.');return}
@@ -786,7 +821,7 @@ function pintarBuzon(){
     return `<div class="carta" data-id="${p.id}" style="--rot:${rot}deg">
       <span class="sello ${cls}">${txt}</span>
       <div class="cab">${AV(p.id)}<b>${p.nombre}</b></div>
-      <ul>${c.deseos.slice(0,4).map(d=>`<li>${esc(d.texto)}</li>`).join('')}${c.deseos.length>4?`<li>…y ${c.deseos.length-4} más 😳</li>`:''}</ul>
+      <ul>${c.deseos.slice(0,4).map(d=>`<li>${esc(d.texto)}${d.donde?' <small class="dnd">📍</small>':''}</li>`).join('')}${c.deseos.length>4?`<li>…y ${c.deseos.length-4} más 😳</li>`:''}</ul>
       <div class="medidor">Bondad declarada: <b>${c.bondad??'?'}%</b><div class="m"><i style="width:${c.bondad}%;background:#9bbf7a"></i></div>
       Según los Reyes: <b>${r.v}%</b><div class="m"><i style="width:${r.v}%;background:${cls==='si'?'#2e7d4f':cls==='rev'?'#d99a1c':'#b3261e'}"></i></div></div>
       ${car?`<span class="chip">⚫ ${car} saco${car>1?'s':''} de carbón</span>`:''}
@@ -808,11 +843,11 @@ function abrirCarta(id,c=CARTAS[id]){
     <span class="sello ${cls}" style="top:18px;right:48px">${txt}</span>
     ${p.fotoOk?`<span class="pegatina av grande">${AVin(id,true)}</span>`:''}
     <h3>${AV(p.id,'mini')} Carta de ${esc(p.nombre)}</h3>
-    <p class="mano">Queridos Reyes Magos <small style="font-family:Nunito;font-size:13px;opacity:.7">(${esc(c.rey||'a los tres')})</small>:</p>
-    <p class="mano">Este año me he portado un <b>${c.bondad??'?'}%</b> de bien. ${esc(textoBondad(c.bondad??50))}</p>
+    <p class="mano">Hola, sus Majestades:</p>
+    <p class="mano">Soy ${esc(p.nombre)} y me he portado <b>${esc(fraseBondad(c.bondad??50))}</b>.</p>
     ${c.confesion?`<p class="mano">${esc(c.confesion)}</p>`:''}
-    <p class="mano">Por eso os pido:</p>
-    <ul class="mano">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)} ${d.antojo?`<small style="font-family:Nunito;font-size:13px;opacity:.6">(${esc(d.antojo)})</small>`:''}</li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
+    <p class="mano">Mi lista de deseos:</p>
+    <ul class="mano deseos-lista">${(c.deseos||[]).map(d=>`<li>${esc(d.texto)}${dondeHTML(d.donde)}</li>`).join('')||'<li>…(nada todavía)</li>'}</ul>
     ${(c.carbon||[]).length?`<p class="mano">Y por cierto, para estos traed carbón:</p><ul class="mano">${c.carbon.map(k=>`<li>${P[k.para]?AV(k.para,'mini'):''} ${esc(P[k.para]?.nombre||'?')}${k.motivo?` — ${esc(k.motivo)}`:''}${P[k.para]?.bebe?' <small style="font-family:Nunito;font-size:12px;color:#b3261e">(rebotado: carbón para ti 😂)</small>':''}</li>`).join('')}</ul>`:''}
     ${c.posdata?`<p class="mano">P.D.: ${esc(c.posdata)}</p>`:''}
     <p class="mano firma">Firmado: ${esc(p.nombre)} ${AV(p.id,'mini')}</p>
@@ -827,10 +862,27 @@ function abrirCarta(id,c=CARTAS[id]){
       <div style="margin-top:8px">${PULLAS_RAPIDAS.map(t=>`<button class="btn btn-mini pr" style="background:#6b3f0f;margin:3px">${t}</button>`).join('')}</div>
       <div class="fila" style="margin-top:8px"><input type="text" id="nuevaPulla" maxlength="200" placeholder="Escribe una pulla…"><button class="btn btn-mini" style="flex:0 0 auto;background:#6b3f0f" id="btnPulla">Enviar</button></div>`:''}
     </div>
-    <div class="acciones no-print"><button class="btn btn-oro" onclick="window.print()">🖨️ Imprimir para los zapatos</button><button class="btn btn-sec" style="margin-top:0" onclick="document.getElementById('cerrarModal').click()">Cerrar</button></div>`;
+    <div class="acciones no-print"><button class="btn btn-oro" id="btnWhats">📲 Mandar al WhatsApp</button><button class="btn btn-sec" style="margin-top:0" onclick="window.print()">🖨️ Imprimir</button><button class="btn btn-sec" style="margin-top:0" onclick="document.getElementById('cerrarModal').click()">Cerrar</button></div>`;
   $('#modal').classList.add('on');
+  $('#btnWhats').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(textoWhatsApp(id,c)),'_blank');
   document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>enviarPulla(b.textContent));
   const bp=$('#btnPulla'); if(bp) bp.onclick=()=>enviarPulla($('#nuevaPulla').value);
+}
+function esURL(s){return /^https?:\/\/\S+$/i.test(s||'')}
+function dondeHTML(s){
+  s=(s||'').trim(); if(!s) return '';
+  if(esURL(s)){let host=''; try{host=new URL(s).hostname.replace(/^www\./,'')}catch(e){}
+    return ` <a class="dnd" href="${esc(s)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(host||'ver enlace')}</a>`}
+  return ` <span class="dnd">📍 ${esc(s)}</span>`;
+}
+function textoWhatsApp(id,c){
+  const p=P[id];
+  const l=[`Hola sus Majestades 👑🐫✨`,``,`Soy ${p.nombre} y me he portado ${fraseBondad(c.bondad??50)}.`];
+  if(c.confesion) l.push('',c.confesion);
+  l.push('','Mi lista de deseos 🎁:');
+  (c.deseos||[]).forEach(d=>l.push(`• ${d.texto}${d.donde?` (${d.donde})`:''}`));
+  l.push('',`Escrita en el buzón de la familia: ${location.href.split('#')[0]}`);
+  return l.join('\n');
 }
 async function enviarPulla(texto){
   texto=(texto||'').trim().slice(0,200); if(!texto||!abierta) return;
