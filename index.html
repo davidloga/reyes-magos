@@ -144,7 +144,13 @@ h1{font-family:'Cinzel Decorative',Georgia,serif;color:var(--oro);margin:6px 0 2
 
 .oculto{display:none!important}
 .av img{width:1.25em;height:1.25em;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid var(--oro);box-shadow:0 2px 8px rgba(0,0,0,.35);background:#fff}
-.persona .av img{width:76px;height:76px;border-width:3px}
+.av.grande img{width:auto;height:120px;border:0;border-radius:0;box-shadow:none;background:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.persona .av.grande img{height:110px}
+.persona:hover .av.grande img{transform:rotate(-4deg) scale(1.06);transition:.2s}
+#ctrlQuien img{height:190px}
+.modal .pegatina{display:block;text-align:center;margin:-6px 0 4px}
+.modal .pegatina img{height:170px}
+.salon .av.grande img{height:90px}
 .av.mini{font-size:22px}
 .ticker{background:rgba(0,0,0,.3);border:1px solid rgba(242,193,78,.35);border-radius:14px;padding:8px 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;margin:8px 0;min-height:56px}
 .ticker b{color:var(--oro);white-space:nowrap}
@@ -202,7 +208,7 @@ footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
   <section id="pControl" class="oculto">
     <div class="perg control">
       <h3>🛂 Control de seguridad del Palacio Real de Oriente</h3>
-      <div id="ctrlQuien" class="av" style="font-size:60px"></div>
+      <div id="ctrlQuien" class="av grande" style="font-size:60px"></div>
       <p style="margin:6px 0 0">Para confirmar tu identidad, responde con sinceridad:</p>
       <div class="q" id="ctrlQ"></div>
       <div class="resp" id="ctrlR"></div>
@@ -302,11 +308,11 @@ const FAMILIA = [
   {id:'noah',   nombre:'Noah',   av:'👶',  apodo:'(la escriben sus papis)', bebe:true},
 ];
 const P = Object.fromEntries(FAMILIA.map(p=>[p.id,p]));
-// Fotos: pon fotos/jesus.jpg, fotos/pili.jpg… en el repositorio. Si no existe, se usa el emoji.
-const FOTOS_EXT = 'jpg';
-function AVin(id){const p=P[id]; if(!p) return '❓'; return p.fotoOk?`<img src="fotos/${id}.${FOTOS_EXT}" alt="${p.nombre}">`:p.av}
-function AV(id,cls=''){return `<span class="av ${cls}">${AVin(id)}</span>`}
-function cargarFotos(){FAMILIA.forEach(p=>{const i=new Image(); i.onload=()=>{p.fotoOk=true; repintar()}; i.src=`fotos/${p.id}.${FOTOS_EXT}`})}
+// Fotos: fotos/<id>.webp (pegatina entera) y fotos/<id>-cara.webp (cara en redondo). Si no existen, se usa el emoji.
+function AVin(id,grande=false){const p=P[id]; if(!p) return '❓'; if(!p.fotoOk) return p.av;
+  return grande?`<img src="fotos/${id}.webp" alt="${p.nombre}">`:`<img src="fotos/${id}-cara.webp" alt="${p.nombre}">`}
+function AV(id,cls=''){return `<span class="av ${cls}">${AVin(id,cls.includes('grande'))}</span>`}
+function cargarFotos(){FAMILIA.forEach(p=>{const i=new Image(); i.onload=()=>{p.fotoOk=true; repintar()}; i.src=`fotos/${p.id}-cara.webp`})}
 
 /* =================== Utilidades =================== */
 const $ = s=>document.querySelector(s);
@@ -420,7 +426,7 @@ let YO = ls.get('reyes_yo');
 function pintarPersonas(){
   $('#gridPersonas').innerHTML = FAMILIA.map(p=>{
     const tiene = CARTAS[p.id]?.deseos?.length;
-    return `<button class="persona" data-id="${p.id}">${AV(p.id)}<span class="nm">${p.nombre}</span><span class="ap">${p.apodo}</span>
+    return `<button class="persona" data-id="${p.id}">${AV(p.id,'grande')}<span class="nm">${p.nombre}</span><span class="ap">${p.apodo}</span>
       <span class="${tiene?'ok':'no'}">${tiene?'✓ carta enviada':'sin carta aún'}</span></button>`;
   }).join('');
 }
@@ -448,7 +454,7 @@ const PASA = [
 function control(id){
   const p=P[id], [q,rs]=p.bebe?PREGUNTA_NOAH:pick(PREGUNTAS);
   $('#pQuien').classList.add('oculto'); $('#pControl').classList.remove('oculto');
-  $('#ctrlQuien').innerHTML=AVin(id)+`<div style="font-size:16px;font-weight:800">¿${p.nombre}?</div>`;
+  $('#ctrlQuien').innerHTML=AVin(id,true)+`<div style="font-size:16px;font-weight:800">¿${p.nombre}?</div>`;
   $('#ctrlQ').textContent=q;
   $('#ctrlR').innerHTML=rs.map(r=>`<button class="btn">${esc(r)}</button>`).join('')+'<button class="btn btn-link" style="background:transparent;color:#6b3f0f" id="ctrlNo">Uy, no soy yo</button>';
   $('#ctrlR').querySelectorAll('.btn:not(#ctrlNo)').forEach(b=>b.onclick=()=>{
@@ -578,7 +584,7 @@ function pintarPremios(){
   // Salón de la fama (líderes provisionales)
   const lideres=PREMIOS.map(c=>({c,l:lider(c.id)})).filter(x=>x.l&&!x.l.empate);
   $('#salon').innerHTML = `<div class="ranking"><h3>🏅 Salón de la Fama (provisional) · han votado ${votantes} de ${FAMILIA.length-1}</h3>
-    ${lideres.length?`<div class="salon">${lideres.map(x=>`<div>${AV(x.l.id)}<b>${P[x.l.id].nombre}</b><br>${x.c.titulo}</div>`).join('')}</div>`:'<div style="opacity:.75">Aún no hay ganadores. Votad, cobardes. 🗳️</div>'}</div>`;
+    ${lideres.length?`<div class="salon">${lideres.map(x=>`<div>${AV(x.l.id,'grande')}<b>${P[x.l.id].nombre}</b><br>${x.c.titulo}</div>`).join('')}</div>`:'<div style="opacity:.75">Aún no hay ganadores. Votad, cobardes. 🗳️</div>'}</div>`;
   $('#premios').innerHTML = PREMIOS.map(c=>{
     const mi=mios[c.id], {n,total}=recuento(c.id), max=Math.max(1,...Object.values(n));
     const res = mi ? `<div class="res">${FAMILIA.filter(p=>n[p.id]).sort((a,b)=>n[b.id]-n[a.id]).map((p,i)=>
@@ -664,6 +670,7 @@ function abrirCarta(id,c=CARTAS[id]){
   const pullas=c.pullas||[];
   $('#modalCont').innerHTML=`
     <span class="sello ${cls}" style="top:18px;right:48px">${txt}</span>
+    ${p.fotoOk?`<span class="pegatina av grande">${AVin(id,true)}</span>`:''}
     <h3>${AV(p.id,'mini')} Carta de ${esc(p.nombre)}</h3>
     <p class="mano">Queridos Reyes Magos <small style="font-family:Nunito;font-size:13px;opacity:.7">(${esc(c.rey||'a los tres')})</small>:</p>
     <p class="mano">Este año me he portado un <b>${c.bondad??'?'}%</b> de bien. ${esc(textoBondad(c.bondad??50))}</p>
