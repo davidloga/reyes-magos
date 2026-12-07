@@ -561,7 +561,7 @@ function mensajeEnvio(d){
     jesus:['🤹 Recibida. Los pajes ya saben que eres un liante.','📜 Recibida. Melchor la está leyendo con lupa, por si acaso.'],
     pili:['💍 Recibida. Melchor pregunta si está invitado a la boda.','💒 Recibida. Los Reyes ya están mirando trajes para la boda.'],
     sara: n<=1?['🥹 ¿Solo una cosa? Los Reyes están emocionados.','🥹 Una cosita… Baltasar casi llora.']:['😳 ¿Más de una cosa? ¡Sara, qué atrevimiento!','🙈 Recibida. Tranquila, que no se lo decimos a nadie.'],
-    mari: n>=4?['🛒 Recibida. Los camellos han pedido refuerzos.','🚚 Recibida. Los Reyes han alquilado un camión.']:['🛒 ¿Solo esto, Mari? ¿Seguro? Te queda sitio.','🛍️ Recibida. Los Reyes esperan la segunda parte.'],
+    mari:['🛍️ Recibida. Los Reyes preguntan si les dejas algo por comprar a ellos.','🎁 Recibida. Tú sola has comprado más que los tres Reyes juntos.'],
     manolo:['🎬 Recibida. Ya puedes volver a tu peli de indios.','👂 ¡RECIBIDA! (Te lo ponemos en grande, viejo.)'],
     noah:['👶 Recibida, jefe.','👶 Carta del jefe recibida. Todo el mundo firme.']
   };
@@ -640,7 +640,7 @@ const PREGUNTAS_PERSONA = {
   jesus:  ['¿Qué estás liando esta vez?',['Nada, yo soy un santo','Un poquito, lo normal','Todavía no lo sé, pero algo lío']],
   pili:   ['¿Qué te quita más el sueño ahora mismo?',['Los Reyes','La boda','La boda, la boda y la boda']],
   sara:   ['¿Cuántas cosas vas a pedir este año?',['Una, que me da apuro','Una… y media','Ninguna, me da corte']],
-  mari:   ['¿Cuántas cosas vas a pedir este año?',['Treinta','Cincuenta','El catálogo de Amazon entero']],
+  mari:   ['¿Cuántos regalos has comprado ya para los demás?',['Treinta','Cincuenta','He vaciado El Corte Inglés']],
   manolo: ['¿Qué vemos después del roscón?',['Una peli de indios','Otra peli de indios','¿Eh? ¿Qué dices?']],
 };
 const PASA = [
@@ -694,7 +694,7 @@ function pintarInicio(){
 }
 
 /* =================== Formulario =================== */
-const EJEMPLO={david:'dinerito en un sobre',jesus:'algo para liarla',pili:'algo para la boda',sara:'una cosita (sin apuro)',mari:'la primera de cincuenta cosas',manolo:'una peli de indios',noah:'un sonajero de oro'};
+const EJEMPLO={david:'dinerito en un sobre',jesus:'algo para liarla',pili:'algo para la boda',sara:'una cosita (sin apuro)',mari:'algo para ti, que siempre compras para los demás',manolo:'una peli de indios',noah:'un sonajero de oro'};
 function filaDeseo(d={}){
   const div=document.createElement('div'); div.className='deseo';
   const n=$('#listaDeseos').children.length+1;
@@ -903,7 +903,7 @@ function noticias(){
     ()=>`Jesús intenta liar a los pajes para que le traigan un regalo más. Investigación abierta.`,
     ()=>`Pili y Jesús preguntan a los Reyes si traen también el banquete de la boda.`,
     ()=>`Sara ha pedido una sola cosa y le da apuro. Baltasar, emocionado.`,
-    ()=>`Mari ha pedido tantas cosas que los camellos han convocado huelga.`,
+    ()=>`Mari ha comprado tantos regalos para los demás que los Reyes le piden consejo.`,
     ()=>`Melchor ha llamado tres veces a Manolo. Manolo: "¿Eh? ¿Quién?".`,
     ()=>`Manolo prepara la cartera… y la peli de indios para después del roscón.`,
     ()=>`Los camellos se declaran en huelga tras leer la carta de ${N()}.`,
