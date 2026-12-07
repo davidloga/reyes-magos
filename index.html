@@ -895,6 +895,7 @@ rotarTicker(); setInterval(rotarTicker,7000);
 
 function repintar(){
   pintarPersonas();
+  document.querySelectorAll('#carasCarbon button[data-id]').forEach(b=>{const s=b.querySelector('.av'); if(s) s.innerHTML=AVin(b.dataset.id)});
   pintarInicio();
   if(!$('#tabBuzon').classList.contains('oculto')) pintarBuzon();
   if(!$('#tabPremios').classList.contains('oculto') && !esGala()) pintarPremios();
