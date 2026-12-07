@@ -771,15 +771,15 @@ $('#btnExcusa').onclick=()=>{
 
 /* =================== Premios Camello de Oro =================== */
 const PREMIOS = [
-  {id:'carbon',   t:'⚫ Merecedor/a oficial de carbón', d:'Quien más se lo ha ganado este año.', titulo:'Rey/Reina del Carbón'},
-  {id:'roscon',   t:'👑 Porra del haba', d:'¿A quién le tocará el haba y pagará el roscón el año que viene?', titulo:'Pagador/a del Roscón'},
-  {id:'dormilon', t:'😴 Último/a en levantarse el día de Reyes', d:'Los regalos le esperan… y le esperan… y le esperan.', titulo:'Bella Durmiente'},
-  {id:'cara',     t:'💸 La carta más cara', d:'Los Reyes van a tener que pedir un préstamo.', titulo:'Ruina de Oriente'},
-  {id:'mentira',  t:'🤥 Más mentiroso/a en el medidor de bondad', d:'Se ha puesto un 95% con toda la cara.', titulo:'Pinocho Real'},
-  {id:'ansia',    t:'🎁 Abrirá los regalos antes que nadie', d:'Aunque no sean suyos.', titulo:'Ansias Viva'},
+  {id:'carbon',   t:'⚫ ¿Quién se merece carbón?', d:'El que más se lo ha ganado este año. Sin piedad.', titulo:'Rey/Reina del Carbón'},
+  {id:'roscon',   t:'👑 Porra del haba', d:'¿A quién le tocará el haba y pagará el roscón?', titulo:'Pagador/a del Roscón'},
+  {id:'cara',     t:'💸 ¿Quién ha pedido con más morro?', d:'Su carta parece el catálogo de El Corte Inglés.', titulo:'Ruina de Oriente'},
+  {id:'dormilon', t:'😴 ¿Quién se levantará el último el día de Reyes?', d:'Los regalos esperando y él/ella roncando.', titulo:'Bella Durmiente'},
+  {id:'ansia',    t:'🎁 ¿Quién abrirá los regalos como un animal?', d:'Papel por los aires en 3 segundos.', titulo:'Ansias Viva'},
+  {id:'actor',    t:'🎭 Mejor cara de "¡me encanta!" con un regalo que no le gusta', d:'Sonrisa forzada nivel profesional.', titulo:'Óscar a la Mejor Actuación'},
+  {id:'turron',   t:'🍫 ¿Quién arrasará con el turrón y los polvorones?', d:'Cuando llegas a la bandeja, ya no queda ni el papel.', titulo:'Aspiradora Navideña'},
   {id:'sobremesa',t:'🗣️ Rey/Reina de la sobremesa eterna', d:'Empieza el café a las 4 y acaba con la cena.', titulo:'Tertuliano/a Supremo/a'},
-  {id:'calcetin', t:'🧦 Regalará los calcetines más previsibles', d:'O colonia. O un pijama. Ya sabemos quién.', titulo:'Maestro/a del Regalo Útil'},
-  {id:'foto',     t:'📸 Saldrá peor en la foto de grupo', d:'Ojos cerrados garantizados.', titulo:'Parpadeo de Oro'},
+  {id:'foto',     t:'📸 ¿Quién saldrá peor en la foto de grupo?', d:'Ojos cerrados o boca llena, garantizado.', titulo:'Parpadeo de Oro'},
 ];
 function recuento(cat){
   const n={}; let total=0;
@@ -880,7 +880,7 @@ function noticias(){
     ()=>`Melchor ha pillado a ${N()} comiendo turrón a las 3 de la mañana.`,
     ()=>`${N()} pide "algo pequeñito" por tercer año consecutivo. Los Reyes no se fían.`,
     ()=>`Fuentes del Palacio aseguran que ${N()} ya sabe dónde se esconden los regalos.`,
-    ()=>`Noah lidera las encuestas de bondad con un 100%. Sin rival a la vista.`,
+    ()=>`Noah sigue invicto: cero travesuras registradas. Los Reyes, encantados.`,
     ()=>`Baltasar pide más sacos de carbón "por lo que pueda pasar" con ${N()}.`,
     ()=>`Gaspar estudia contratar un abogado tras la carta de ${N()}.`,
     ()=>`Un paje dimite tras intentar entender la letra de ${N()}.`,
@@ -948,7 +948,7 @@ function abrirCarta(id,c=CARTAS[id]){
     ${c.posdata?`<p class="mano">P.D.: ${esc(c.posdata)}</p>`:''}
     <p class="mano firma">Firmado: ${esc(p.nombre)} ${AV(p.id,'mini')}</p>
     <details class="veredicto"><summary><b>📜 Lo que opinan los Reyes</b> (toca para verlo)</summary>${ver}<br>
-      Bondad declarada ${c.bondad??'?'}% → <b>real ${r.v}%</b>. <i>${esc(r.nota)}</i>
+      <i>${esc(r.nota)}</i>
       ${car.length?`<br>⚫ Carbón recibido: ${car.map(k=>`${P[k.de]?.nombre}${k.rebote?' (le ha rebotado)':''}${k.motivo?` dice "${esc(k.motivo)}"`:''}`).join('; ')}`:''}
     </details>
     <div class="pullas no-print">
