@@ -554,6 +554,19 @@ const GUARDADO = [
   '📜 Carta archivada en el expediente "A ver qué se puede hacer".',
   '💸 Enviada. Los Reyes acaban de pedir un préstamo.'
 ];
+function mensajeEnvio(d){
+  const n=d.deseos.length;
+  const M={
+    david:['💌 Anotado: dinerito en un sobre. Gaspar ya está contando billetes.','💰 Recibida. Los Reyes buscan un sobre lo bastante grande.'],
+    jesus:['🤹 Recibida. Los pajes ya saben que eres un liante.','📜 Recibida. Melchor la está leyendo con lupa, por si acaso.'],
+    pili:['💍 Recibida. Melchor pregunta si está invitado a la boda.','💒 Recibida. Los Reyes ya están mirando trajes para la boda.'],
+    sara: n<=1?['🥹 ¿Solo una cosa? Los Reyes están emocionados.','🥹 Una cosita… Baltasar casi llora.']:['😳 ¿Más de una cosa? ¡Sara, qué atrevimiento!','🙈 Recibida. Tranquila, que no se lo decimos a nadie.'],
+    mari: n>=4?['🛒 Recibida. Los camellos han pedido refuerzos.','🚚 Recibida. Los Reyes han alquilado un camión.']:['🛒 ¿Solo esto, Mari? ¿Seguro? Te queda sitio.','🛍️ Recibida. Los Reyes esperan la segunda parte.'],
+    manolo:['🎬 Recibida. Ya puedes volver a tu peli de indios.','👂 ¡RECIBIDA! (Te lo ponemos en grande, viejo.)'],
+    noah:['👶 Recibida, jefe.','👶 Carta del jefe recibida. Todo el mundo firme.']
+  };
+  return pick(M[YO]||GUARDADO);
+}
 const VEREDICTOS = {
   si:  ['Los Reyes aprueban la carta. Increíble pero cierto.','Aprobado por los tres Reyes (Gaspar dudó un poco).','Expediente limpio. Sospechosamente limpio.'],
   rev: ['Los pajes están revisando las cámaras de seguridad.','Aprobado a medias: traerán la mitad de la lista y un calcetín.','Pendiente de la declaración de los testigos.'],
@@ -622,6 +635,14 @@ const PREGUNTAS = [
   ['¿Qué dejas a los camellos?',['Agua, como manda la tradición','Turrón (el que no le gusta a nadie)','Nada, que se busquen la vida']],
 ];
 const PREGUNTA_NOAH = ['¿Quién está escribiendo esto de verdad?',['Papá','Mamá','Noah, que es un genio precoz']];
+const PREGUNTAS_PERSONA = {
+  david:  ['¿Cómo prefieres el regalo?',['Dinerito en un sobre','Dinerito en un sobre, pero más gordo','Bizum, que es más moderno']],
+  jesus:  ['¿Qué estás liando esta vez?',['Nada, yo soy un santo','Un poquito, lo normal','Todavía no lo sé, pero algo lío']],
+  pili:   ['¿Qué te quita más el sueño ahora mismo?',['Los Reyes','La boda','La boda, la boda y la boda']],
+  sara:   ['¿Cuántas cosas vas a pedir este año?',['Una, que me da apuro','Una… y media','Ninguna, me da corte']],
+  mari:   ['¿Cuántas cosas vas a pedir este año?',['Treinta','Cincuenta','El catálogo de Amazon entero']],
+  manolo: ['¿Qué vemos después del roscón?',['Una peli de indios','Otra peli de indios','¿Eh? ¿Qué dices?']],
+};
 const PASA = [
   '✅ Identidad confirmada. Es justo lo que diría {n}.',
   '✅ Respuesta sospechosa, pero te dejamos pasar.',
@@ -630,7 +651,7 @@ const PASA = [
   '✅ Huellas dactilares de turrón detectadas. Es {n}.'
 ];
 function control(id){
-  const p=P[id], [q,rs]=p.bebe?PREGUNTA_NOAH:pick(PREGUNTAS);
+  const p=P[id], [q,rs]=p.bebe?PREGUNTA_NOAH:(PREGUNTAS_PERSONA[id] && Math.random()<.6 ? PREGUNTAS_PERSONA[id] : pick(PREGUNTAS));
   $('#pQuien').classList.add('oculto'); $('#pControl').classList.remove('oculto');
   $('#ctrlQuien').innerHTML=AVin(id,true)+`<div style="font-size:16px;font-weight:800">¿${p.nombre}?</div>`;
   $('#ctrlQ').textContent=q;
@@ -673,11 +694,12 @@ function pintarInicio(){
 }
 
 /* =================== Formulario =================== */
+const EJEMPLO={david:'dinerito en un sobre',jesus:'algo para liarla',pili:'algo para la boda',sara:'una cosita (sin apuro)',mari:'la primera de cincuenta cosas',manolo:'una peli de indios',noah:'un sonajero de oro'};
 function filaDeseo(d={}){
   const div=document.createElement('div'); div.className='deseo';
   const n=$('#listaDeseos').children.length+1;
   div.innerHTML=`<div class="deseo-cab"><b>🎁 Regalo ${n}</b><button class="x" title="Quitar" aria-label="Quitar regalo">✕ quitar</button></div>
-    <input type="text" class="que" maxlength="140" placeholder="¿Qué quieres? Ej: unas zapatillas Nike" value="${esc(d.texto||'')}">
+    <input type="text" class="que" maxlength="140" placeholder="¿Qué quieres? Ej: ${esc(EJEMPLO[YO]||'unas zapatillas Nike')}" value="${esc(d.texto||'')}">
     <input type="text" class="donde" maxlength="300" placeholder="¿Dónde? Tienda o enlace (Amazon, Zara…)" value="${esc(d.donde||'')}">`;
   div.querySelector('.x').onclick=()=>div.remove();
   $('#listaDeseos').appendChild(div);
@@ -739,7 +761,7 @@ $('#btnGuardar').onclick=async()=>{
   const d=leerFormulario();
   if(!d.deseos.length){toast('🤨 ¿Una carta sin deseos? Pide al menos una cosa, hombre.');return}
   const b=$('#btnGuardar'); b.disabled=true; b.textContent='📨 Enviando…';
-  try{ await Store.save('cartas',YO,d); toast(pick(GUARDADO)); lanzarConfeti(); setTimeout(()=>ir('inicio'),900); }
+  try{ await Store.save('cartas',YO,d); toast(mensajeEnvio(d)); lanzarConfeti(); setTimeout(()=>ir('inicio'),900); }
   catch(e){ console.error(e); toast('⚠️ No se ha podido enviar. Revisa la conexión.'); }
   b.disabled=false; b.textContent='📮 ¡ENVIAR CARTA!';
 };
@@ -773,12 +795,13 @@ $('#btnExcusa').onclick=()=>{
 const PREMIOS = [
   {id:'carbon',   t:'⚫ ¿Quién se merece carbón?', d:'El que más se lo ha ganado este año. Sin piedad.', titulo:'Rey/Reina del Carbón'},
   {id:'roscon',   t:'👑 Porra del haba', d:'¿A quién le tocará el haba y pagará el roscón?', titulo:'Pagador/a del Roscón'},
-  {id:'cara',     t:'💸 ¿Quién ha pedido con más morro?', d:'Su carta parece el catálogo de El Corte Inglés.', titulo:'Ruina de Oriente'},
+  {id:'cara',     t:'🛍️ ¿Quién pedirá más cosas?', d:'Su carta parece el catálogo de El Corte Inglés.', titulo:'Ruina de Oriente'},
   {id:'dormilon', t:'😴 ¿Quién se levantará el último el día de Reyes?', d:'Los regalos esperando y él/ella roncando.', titulo:'Bella Durmiente'},
   {id:'ansia',    t:'🎁 ¿Quién abrirá los regalos como un animal?', d:'Papel por los aires en 3 segundos.', titulo:'Ansias Viva'},
   {id:'actor',    t:'🎭 Mejor cara de "¡me encanta!" con un regalo que no le gusta', d:'Sonrisa forzada nivel profesional.', titulo:'Óscar a la Mejor Actuación'},
   {id:'turron',   t:'🍫 ¿Quién arrasará con el turrón y los polvorones?', d:'Cuando llegas a la bandeja, ya no queda ni el papel.', titulo:'Aspiradora Navideña'},
   {id:'sobremesa',t:'🗣️ Rey/Reina de la sobremesa eterna', d:'Empieza el café a las 4 y acaba con la cena.', titulo:'Tertuliano/a Supremo/a'},
+  {id:'liante',   t:'🤹 ¿Quién es el más liante de la familia?', d:'Donde hay un lío, ahí está.', titulo:'Liante Mayor del Reino'},
   {id:'foto',     t:'📸 ¿Quién saldrá peor en la foto de grupo?', d:'Ojos cerrados o boca llena, garantizado.', titulo:'Parpadeo de Oro'},
 ];
 function recuento(cat){
@@ -876,6 +899,13 @@ $('#premios').addEventListener('click',async e=>{
 function noticias(){
   const adultos=FAMILIA.filter(p=>!p.bebe), N=()=>pick(adultos).nombre;
   const l=[
+    ()=>`David ha vuelto a pedir dinerito en un sobre. Los Reyes ya ni preguntan.`,
+    ()=>`Jesús intenta liar a los pajes para que le traigan un regalo más. Investigación abierta.`,
+    ()=>`Pili y Jesús preguntan a los Reyes si traen también el banquete de la boda.`,
+    ()=>`Sara ha pedido una sola cosa y le da apuro. Baltasar, emocionado.`,
+    ()=>`Mari ha pedido tantas cosas que los camellos han convocado huelga.`,
+    ()=>`Melchor ha llamado tres veces a Manolo. Manolo: "¿Eh? ¿Quién?".`,
+    ()=>`Manolo prepara la cartera… y la peli de indios para después del roscón.`,
     ()=>`Los camellos se declaran en huelga tras leer la carta de ${N()}.`,
     ()=>`Melchor ha pillado a ${N()} comiendo turrón a las 3 de la mañana.`,
     ()=>`${N()} pide "algo pequeñito" por tercer año consecutivo. Los Reyes no se fían.`,
