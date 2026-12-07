@@ -271,6 +271,7 @@ footer{text-align:center;opacity:.5;font-size:12px;margin-top:30px}
         <div class="acciones">
           <button class="btn btn-oro" id="btnGuardar">📮 Echar al buzón</button>
           <button class="btn btn-mini" id="btnVerMia" style="background:#6b3f0f">👁️ Ver cómo queda</button>
+          <button class="btn btn-mini btn-rojo" id="btnBorrar">🗑️ Borrar mi carta</button>
         </div>
       </div>
     </div>
@@ -342,6 +343,7 @@ const DemoStore = {
   async init(){},
   subscribe(c,cb){(this.subs[c]=this.subs[c]||[]).push(cb); cb(this.all(c))},
   async save(c,id,data){const d=this.all(c); d[id]={...(d[id]||{}),...data}; this.write(c,d)},
+  async remove(c,id){const d=this.all(c); delete d[id]; this.write(c,d)},
   async push(c,id,campo,item){const d=this.all(c); d[id]=d[id]||{}; d[id][campo]=[...(d[id][campo]||[]),item]; this.write(c,d)}
 };
 const FireStore = {
@@ -359,6 +361,7 @@ const FireStore = {
       err=>{console.error(err); toast('⚠️ No puedo leer el buzón. ¿Están bien las reglas de Firebase?')});
   },
   async save(c,id,data){await this.db.collection(c).doc(id).set(data,{merge:true})},
+  async remove(c,id){await this.db.collection(c).doc(id).delete()},
   async push(c,id,campo,item){await this.db.collection(c).doc(id).set({[campo]:firebase.firestore.FieldValue.arrayUnion(item)},{merge:true})}
 };
 let Store = DemoStore;
@@ -546,6 +549,12 @@ $('#btnGuardar').onclick=async()=>{
   try{ await Store.save('cartas',YO,d); toast(pick(GUARDADO)); lanzarConfeti(); }
   catch(e){ console.error(e); toast('⚠️ No se ha podido enviar. Revisa la conexión.'); }
   b.disabled=false; b.textContent='📮 Echar al buzón';
+};
+$('#btnBorrar').onclick=async()=>{
+  if(!CARTAS[YO]){toast('🤷 No tienes ninguna carta en el buzón todavía.');return}
+  if(!confirm('¿Seguro que quieres borrar tu carta? Se borran también las pullas que te han dejado.')) return;
+  try{ await Store.remove('cartas',YO); cargarFormulario(); toast('🗑️ Carta borrada. Los Reyes fingen que no la han leído.'); }
+  catch(e){ console.error(e); toast('⚠️ No se ha podido borrar.'); }
 };
 $('#btnVerMia').onclick=()=>abrirCarta(YO,{...(CARTAS[YO]||{}),...leerFormulario()});
 
