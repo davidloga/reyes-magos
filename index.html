@@ -666,7 +666,7 @@ document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir)
 document.querySelectorAll('.volver').forEach(b=>b.onclick=()=>ir('inicio'));
 function pintarInicio(){
   if(!YO||!P[YO]) return;
-  $('[data-ir=premios] small').textContent = esGala() ? '🎬 ¡Ya es la gala! Descubre los ganadores' : 'Vota antes de la gala del 5 de enero a las 21:00';
+  $('[data-ir=premios] small').textContent = esGala() ? '🎬 ¡Ya es la gala! Descubre los ganadores' : 'Vota antes de la gala, que se abre con la familia reunida';
   $('[data-ir=premios] b').textContent = esGala() ? 'La Gala' : 'Votaciones';
   $('#yoAv').innerHTML=AVin(YO,true); $('#yoNm').textContent=P[YO].nombre;
   $('#estadoCarta').innerHTML = CARTAS[YO]?.deseos?.length ? '✅ Tu carta ya está en el buzón, máquina.' : '✍️ Aún no has escrito tu carta. ¿A qué esperas?';
@@ -788,9 +788,12 @@ function recuento(cat){
 }
 function lider(cat){const {n}=recuento(cat); const e=Object.entries(n).sort((a,b)=>b[1]-a[1]); if(!e.length) return null; if(e[1]&&e[1][1]===e[0][1]) return {empate:true,ids:e.filter(x=>x[1]===e[0][1]).map(x=>x[0])}; return {id:e[0][0],votos:e[0][1]}}
 /* ----- Gala del 5 de enero ----- */
-const GALA = new Date(2027,0,5,21,0,0); // 5 de enero de 2027, 21:00
-function esGala(){ try{ if(new URLSearchParams(location.search).has('gala')) return true }catch(e){} return Date.now()>=GALA.getTime() }
-function falta(){const ms=GALA-Date.now(), d=Math.floor(ms/864e5), hh=Math.floor(ms%864e5/36e5); return d>0?`${d} día${d>1?'s':''} y ${hh} h`:`${hh} h y ${Math.floor(ms%36e5/6e4)} min`}
+// La gala la abre David cuando estéis todos juntos (se guarda en votos/david como _gala)
+const ORGANIZA = 'david';
+function esGala(){ try{ if(new URLSearchParams(location.search).has('gala')) return true }catch(e){} return VOTOS[ORGANIZA]?._gala===true }
+async function ponerGala(abierta){
+  try{ await Store.save('votos',ORGANIZA,{_gala:abierta}); }catch(e){ toast('⚠️ No se ha podido cambiar la gala'); }
+}
 let galaPaso=0;
 function ganadores(cat){const {n}=recuento(cat); const e=Object.entries(n).sort((a,b)=>b[1]-a[1]); if(!e.length) return {ids:[],votos:0}; return {ids:e.filter(x=>x[1]===e[0][1]).map(x=>x[0]),votos:e[0][1]}}
 function pintarGala(){
@@ -823,7 +826,9 @@ function pintarGala(){
     g.innerHTML=`<div class="gala-caja"><h3>🏆 Palmarés Camello de Oro 2026</h3>
       ${PREMIOS.map(c=>{const w=ganadores(c.id); return `<div class="palmares"><span>${w.ids.map(id=>AV(id,'mini')).join('')}</span><div><b>${c.titulo}</b><br>${w.ids.length?w.ids.map(id=>P[id].nombre).join(' y '):'Desierto'}</div></div>`}).join('')}
       <button class="btn btn-oro btn-grande" id="galaWhats">📲 Mandar el palmarés al grupo</button>
-      <button class="btn btn-sec" id="galaOtra" style="width:100%">🔁 Repetir la gala</button></div>`;
+      <button class="btn btn-sec" id="galaOtra" style="width:100%">🔁 Repetir la gala</button>
+      ${YO===ORGANIZA?'<button class="btn btn-link" id="galaReabrir" style="width:100%;margin-top:8px">↩️ Reabrir las votaciones (solo tú ves esto)</button>':''}</div>`;
+    const re=$('#galaReabrir'); if(re) re.onclick=()=>{ if(confirm('¿Reabrir las votaciones? La gala se cierra para todos.')) ponerGala(false) };
     $('#galaWhats').onclick=()=>{
       const t=['🏆 PALMARÉS CAMELLO DE ORO 2026 🐪',''].concat(PREMIOS.map(c=>{const w=ganadores(c.id); return `${c.titulo}: ${w.ids.length?w.ids.map(id=>P[id].nombre).join(' y '):'desierto'}`}));
       window.open('https://wa.me/?text='+encodeURIComponent(t.join('\n')),'_blank');
@@ -837,10 +842,12 @@ function pintarPremios(){
   const gala=esGala();
   $('#gala').classList.toggle('oculto',!gala);
   $('#votacion').classList.toggle('oculto',gala);
-  $('#avisoGala').innerHTML = gala ? '' : `<div class="lema">🎬 Gala de entrega de premios: <b>5 de enero a las 21:00</b>.<br>Quedan ${falta()}. Después se cierran las votaciones.</div>`;
+  $('#avisoGala').innerHTML = gala ? '' : `<div class="lema">🎬 La gala de entrega se abrirá cuando ${P[ORGANIZA].nombre} dé la señal, con la familia reunida. Hasta entonces, ¡a votar!</div>`
+    + (YO===ORGANIZA ? `<button class="btn btn-oro btn-grande" id="abrirGala" style="margin-bottom:18px">🎬 Abrir la gala (cierra las votaciones)</button>` : '');
+  const ag=$('#abrirGala'); if(ag) ag.onclick=()=>{ if(confirm('¿Abrimos la gala? Se cierran las votaciones para todos.')) ponerGala(true) };
   if(gala){ if(!$('#gala').innerHTML) pintarGala(); return }
   const mios=VOTOS[YO]||{};
-  const votantes=Object.keys(VOTOS).filter(k=>P[k]&&Object.keys(VOTOS[k]||{}).length).length;
+  const votantes=Object.keys(VOTOS).filter(k=>P[k]&&Object.keys(VOTOS[k]||{}).some(x=>!x.startsWith('_'))).length;
   // Salón de la fama (líderes provisionales)
   const lideres=PREMIOS.map(c=>({c,l:lider(c.id)})).filter(x=>x.l&&!x.l.empate);
   $('#salon').innerHTML = `<div class="ranking"><h3>🏅 Salón de la Fama (provisional) · han votado ${votantes} de ${FAMILIA.length-1}</h3>
@@ -1012,7 +1019,16 @@ async function arrancar(){
   } else $('#avisoDemo').classList.remove('oculto');
   await Store.init();
   cargarFotos();
-  Store.subscribe('votos',d=>{VOTOS=d||{}; if(!$('#tabPremios').classList.contains('oculto') && !esGala()) pintarPremios()});
+  let galaAntes=null;
+  Store.subscribe('votos',d=>{
+    VOTOS=d||{}; const g=esGala();
+    if(galaAntes!==null && g!==galaAntes){
+      galaPaso=0; $('#gala').innerHTML='';
+      toast(g?`🎬 ¡${P[ORGANIZA].nombre} ha abierto la gala! Corre a Votaciones.`:'🗳️ Votaciones reabiertas.');
+      pintarInicio(); if(!$('#tabPremios').classList.contains('oculto')) pintarPremios();
+    } else if(!$('#tabPremios').classList.contains('oculto') && !g) pintarPremios();
+    galaAntes=g;
+  });
   let primera=true;
   Store.subscribe('cartas',d=>{
     CARTAS=d||{};
